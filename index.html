@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAVAZ JEWELS TRUST — Anti-Tarnish Jewelry Store</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f5;
+      --card: #ffffff;
+      --ink: #0f0f0f;
+      --muted: #5c5c5c;
+      --border: #e2e2e2;
+      --border-dark: #111111;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.5; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand-logo-container { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { height: 46px; width: auto; object-fit: contain; background: #ffffff; }
+    .brand-text { color: var(--ink); font-weight: 800; letter-spacing: 1.8px; font-size: 0.98rem; }
+
+    .hero {
+      padding: 40px 18px; text-align: center;
+      background: var(--ink); color: #ffffff;
+    }
+    .hero-logo-box {
+      display: inline-block; background: #ffffff; padding: 10px 16px;
+      border-radius: 12px; margin-bottom: 16px;
+    }
+    .hero-logo { height: 68px; width: auto; display: block; object-fit: contain; }
+    .hero h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .hero p { color: #d4d4d4; max-width: 560px; margin: 0 auto 20px; font-size: 0.92rem; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 16px; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      background: #ffffff; color: var(--ink); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 13px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .search-box {
+      padding: 9px 14px; border: 1px solid #cfcfcf; border-radius: 8px;
+      font-size: 0.88rem; min-width: 220px; flex: 1; max-width: 320px;
+    }
+    .search-box:focus { outline: none; border-color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card:hover { border-color: var(--ink); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sku { font-size: 0.74rem; color: var(--muted); font-weight: 700; letter-spacing: 0.8px; }
+    .badge {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      border: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .badge.in-stock { background: var(--ink); color: #ffffff; }
+    .badge.low-stock { background: #ffffff; color: var(--ink); }
+    .badge.out-of-stock { background: var(--surface); color: #888888; border-color: #cccccc; }
+
+    .cat-label { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .card h3 { font-size: 0.96rem; margin-top: 6px; color: var(--ink); line-height: 1.35; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .price { font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+    .qty { font-size: 0.78rem; color: var(--muted); }
+
+    .btn {
+      background: var(--ink); color: #ffffff; border: 1px solid var(--ink);
+      border-radius: 8px; padding: 10px 16px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
+    }
+    .btn-light {
+      background: #ffffff; color: var(--ink); border: 1px solid #ffffff;
+      border-radius: 8px; padding: 10px 18px; font-weight: 700; text-decoration: none; display: inline-block;
+    }
+    .btn-outline {
+      background: #ffffff; color: var(--ink); border: 1px solid var(--border-dark);
+      border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; width: 100%;
+    }
+    .btn-outline:disabled {
+      border-color: #d4d4d4; color: #999999; cursor: not-allowed; background: var(--surface);
+    }
+
+    .panel {
+      margin-top: 32px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--ink); margin-top: 12px; margin-bottom: 5px; }
+    select, textarea {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid #cfcfcf; background: #ffffff; color: var(--ink); font-size: 0.9rem;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    #previewText {
+      margin-top: 14px; color: var(--ink); font-size: 0.84rem;
+      background: #ffffff; border: 1px dashed #bdbdbd; padding: 10px 12px; border-radius: 8px;
+      white-space: pre-line; display: none;
+    }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.82rem;
+      padding: 26px 16px; border-top: 1px solid var(--border); margin-top: 36px;
+      background: var(--surface);
+    }
+    footer strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-logo-container">
+      <img class="brand-logo" src="logo.png" onerror="this.style.display='none';" alt="JAVAZ JEWELS TRUST" />
+      <span class="brand-text">JAVAZ JEWELS</span>
+    </div>
+    <a class="btn" href="#customizer">Order Now</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-logo-box">
+      <img class="hero-logo" src="logo.png" onerror="this.parentElement.style.display='none';" alt="JAVAZ JEWELS TRUST Logo" />
+    </div>
+    <h1>Minimal. Timeless. Custom.</h1>
+    <p>Stainless Steel Anti-Tarnish Jewelry • Browse our full collection and order directly on WhatsApp.</p>
+    <a class="btn-light" href="#catalog">View Collection (38)</a>
+  </section>
+
+  <main class="container" id="catalog">
+    <div class="controls">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" data-cat="All">All (38)</button>
+        <button class="tab" data-cat="Necklaces">Necklaces</button>
+        <button class="tab" data-cat="Bracelets">Bracelets</button>
+        <button class="tab" data-cat="C Bracelets">C Bracelets</button>
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search by SKU or product name..." />
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <section class="panel" id="customizer">
+      <h2 style="font-size: 1.25rem; margin-bottom: 4px;">Customize &amp; Order via WhatsApp</h2>
+      <p style="color: var(--muted); font-size: 0.86rem;">Select a product, choose packaging, and send your order directly.</p>
+
+      <label for="productSelect">Product (SKU)</label>
+      <select id="productSelect"></select>
+
+      <label for="packagingSelect">Packaging Preference</label>
+      <select id="packagingSelect">
+        <option value="Matte Black Kraft Tube">Matte Black Kraft Tube</option>
+        <option value="Minimal White Display Card + Arch Thank-You">Minimal White Display Card + Arch Thank-You</option>
+        <option value="Compact Transit Pack">Compact Transit Pack</option>
+      </select>
+
+      <label for="customNote">Custom Note (Quantity / Gift Note / Special Request)</label>
+      <textarea id="customNote" rows="3" placeholder="Example: Qty 1, gift wrap"></textarea>
+
+      <div class="row">
+        <button class="btn" type="button" onclick="sendWhatsApp()">Send WhatsApp Order</button>
+      </div>
+      <div id="previewText"></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>JAVAZ JEWELS TRUST</strong> • Bodinayakanur, Tamil Nadu<br />
+    WhatsApp: +91 63806 30421
+  </footer>
+
+  <script>
+    const products = [
+      { sku: "JAV-NK-001", category: "Necklaces", name: "Gold Pink Stone Floral Necklace & Earring Set", price: 399, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-002", category: "Necklaces", name: "Gold Plated Snake Chain with Heart Pendant", price: 299, qty: 3, status: "In Stock" },
+      { sku: "JAV-NK-003", category: "Necklaces", name: "Gold Bow Charm Beaded Necklace", price: 280, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-004", category: "Necklaces", name: "Gold Starfish Pendant Necklace", price: 280, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-005", category: "Necklaces", name: "Gold Floral Snake Chain Necklace", price: 299, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-006", category: "Necklaces", name: "Gold Geometric Bar Drop Necklace", price: 330, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-007", category: "Necklaces", name: "Gold Open Heart Pendant Necklace", price: 270, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-008", category: "Necklaces", name: "Gold Butterfly Multi Charm Necklace", price: 330, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-009", category: "Necklaces", name: "Gold Floral Leaf Beaded Necklace (White Stone)", price: 350, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-010", category: "Necklaces", name: "Gold Floral Leaf Beaded Necklace (Red Stone)", price: 350, qty: 0, status: "Out of Stock" },
+      { sku: "JAV-NK-011", category: "Necklaces", name: "Gold Single Floral Bud Pendant Snake Chain Necklace", price: 299, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-012", category: "Necklaces", name: "Gold Pink Stone Floral Necklace", price: 290, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-013", category: "Necklaces", name: "Gold Infinity Pendant Necklace", price: 290, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-014", category: "Necklaces", name: "Gold Crystal Heart Necklace", price: 290, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-015", category: "Necklaces", name: "Gold Crystal Heart Necklace", price: 290, qty: 0, status: "Out of Stock" },
+      { sku: "JAV-NK-016", category: "Necklaces", name: "Crescent Moon and Star Pendant Necklace", price: 290, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-017", category: "Necklaces", name: "Gold White Stone Floral Necklace", price: 290, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-018", category: "Necklaces", name: "Gold Four-Leaf Clover Pendant Chain", price: 290, qty: 3, status: "In Stock" },
+      { sku: "JAV-NK-019", category: "Necklaces", name: "Gold Green Drop Satellite Chain", price: 360, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-020", category: "Necklaces", name: "Plain Chain (Stainless Steel)", price: 230, qty: 12, status: "In Stock" },
+      { sku: "JAV-BRA-001", category: "Bracelets", name: "Gold Triple Butterfly Frosted Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-002", category: "Bracelets", name: "Gold Black Clover Filigree Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-003", category: "Bracelets", name: "Gold Pearl Drop Hinged Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-004", category: "Bracelets", name: "Gold Black & CZ Stone Hinged Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-005", category: "Bracelets", name: "Gold Screw Motif Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-006", category: "Bracelets", name: "Gold Floral Link Bangle Bracelet", price: 349, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-001", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-002", category: "C Bracelets", name: "Gold Multi-Star Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-003", category: "C Bracelets", name: "Gold Star Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-004", category: "C Bracelets", name: "Gold Coin Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-005", category: "C Bracelets", name: "Gold Multi-Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-006", category: "C Bracelets", name: "Gold Dangle Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-007", category: "C Bracelets", name: "Gold Star & Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-008", category: "C Bracelets", name: "Gold Heart & Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-009", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet (Design 2)", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-010", category: "C Bracelets", name: "Gold Four-Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-011", category: "C Bracelets", name: "Gold Open-Loop Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-012", category: "C Bracelets", name: "Gold Three-Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" }
+    ];
+
+    let activeCategory = "All";
+    const grid = document.getElementById("productGrid");
+    const select = document.getElementById("productSelect");
+    const searchInput = document.getElementById("searchInput");
+
+    function badgeClass(status) {
+      if (status === "In Stock") return "in-stock";
+      if (status === "Low Stock") return "low-stock";
+      return "out-of-stock";
+    }
+
+    function populateSelect() {
+      select.innerHTML = "";
+      products.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${p.sku} — ${p.name} (₹${p.price})${p.qty === 0 ? " [Out of Stock]" : ""}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      grid.innerHTML = "";
+      const filtered = products
+        .map((p, idx) => ({ ...p, idx }))
+        .filter(p => (activeCategory === "All" || p.category === activeCategory))
+        .filter(p => p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q));
+
+      filtered.forEach(p => {
+        const isOut = p.qty === 0;
+        grid.innerHTML += `
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="sku">${p.sku}</span>
+                <span class="badge ${badgeClass(p.status)}">${p.status}</span>
+              </div>
+              <div class="cat-label">${p.category}</div>
+              <h3>${p.name}</h3>
+            </div>
+            <div>
+              <div class="price-row">
+                <span class="price">₹${p.price}</span>
+                <span class="qty">Stock: ${p.qty}</span>
+              </div>
+              <button class="btn-outline" ${isOut ? "disabled" : ""} onclick="pickProduct(${p.idx})">
+                ${isOut ? "Out of Stock" : "Select"}
+              </button>
+            </div>
+          </div>`;
+      });
+    }
+
+    function pickProduct(idx) {
+      select.value = idx;
+      document.getElementById("customizer").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function sendWhatsApp() {
+      const p = products[select.value];
+      const pack = document.getElementById("packagingSelect").value;
+      const note = document.getElementById("customNote").value.trim() || "None";
+      const msg = `Hello JAVAZ JEWELS TRUST, I want to order:\nItem: ${p.sku} - ${p.name} (₹${p.price})\nPackaging: ${pack}\nNote: ${note}`;
+
+      const preview = document.getElementById("previewText");
+      preview.style.display = "block";
+      preview.textContent = msg;
+
+      window.open(`https://wa.me/916380630421?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    searchInput.addEventListener("input", renderGrid);
+
+    populateSelect();
+    renderGrid();
+  </script>
+</body>
+</html>
