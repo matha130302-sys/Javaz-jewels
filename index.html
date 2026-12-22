@@ -291,6 +291,10 @@
     .line button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
     .total { font-weight: 800; margin-top: 10px; }
     .empty { color: var(--muted); padding: 10px 0; }
+    .cat-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); }
+    .cat-head h2 { font-size: 1.1rem; color: var(--ink); }
+    .cat-head small { font-weight: 600; color: var(--muted); font-size: .8rem; }
+    .cat-head button { background: none; border: none; color: var(--gold-dark); font-weight: 700; font-size: .85rem; cursor: pointer; padding: 6px 0; }
     #sortSelect { width: auto; }
     @media (max-width: 560px) {
       .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -301,6 +305,7 @@
     .pin-bar input { width: 120px; padding: 7px 10px; border: 1px solid var(--gold); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 16px; text-align: center; }
     .ship-note { font-size: .72rem; line-height: 1.35; color: var(--muted); margin-bottom: 8px; }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 </head>
 <body>
   <div class="announcement-bar">316L Stainless Steel Anti-Tarnish • Direct WhatsApp Order</div>
@@ -347,7 +352,7 @@
     <h1>Minimal. Timeless. Radiant.</h1>
     <p>Stainless Steel Anti-Tarnish Jewelry • Browse our curated collection and order directly on WhatsApp.</p>
     <a class="btn-light" href="#catalog">View Collection (38)</a>
-    <p style="margin:14px 0 0"><a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8; font-size:0.86rem;">Follow us on Instagram @javaz.jewels</a></p>
+    <p style="margin:14px 0 0"><a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8; font-size:0.86rem; text-decoration:none; display:inline-flex; align-items:center; gap:14px;"><i class="fa-brands fa-instagram" aria-hidden="true" style="font-size:29px; color:#fff;"></i>Follow us on Instagram @javaz.jewels</a></p>
   </section>
 
   <main class="container" id="catalog">
@@ -690,7 +695,26 @@
       if (sort) filtered.sort((a, b) => sort === "low" ? a.price - b.price : b.price - a.price);
       if (!filtered.length) grid.innerHTML = '<p class="empty">No products found. Try another name or SKU.</p>';
 
-      filtered.forEach(p => {
+      // "All" view: group by category, show 4 each (sold-out last)
+      const grouped = activeCategory === "All" && !q && !sort;
+      let list = filtered;
+      if (grouped) {
+        list = [];
+        [...new Set(filtered.map(p => p.category))].forEach(cat => {
+          const items = filtered.filter(p => p.category === cat)
+            .sort((a, b) => (a.qty === 0) - (b.qty === 0));
+          const shown = items.slice(0, 4);
+          shown[0] = { ...shown[0], heading: cat, count: items.length };
+          list.push(...shown);
+        });
+      }
+
+      list.forEach(p => {
+        if (p.heading) grid.innerHTML += `
+          <div class="cat-head">
+            <h2>${p.heading} <small>(${p.count})</small></h2>
+            <button type="button" onclick="selectFromMenu('${p.heading}')">View all →</button>
+          </div>`;
         const isOut = p.qty === 0;
         const full = (cart[p.sku] || 0) >= p.qty;
         const badgeHtml = isOut
