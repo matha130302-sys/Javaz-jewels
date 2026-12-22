@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JAVAZ JEWELS TRUST — Anti-Tarnish Jewelry Store</title>
+  <meta name="description" content="Stainless steel anti-tarnish jewelry from Bodinayakanur. Order on WhatsApp." />
+  <meta property="og:title" content="JAVAZ JEWELS — Anti-Tarnish Jewelry" />
+  <meta property="og:description" content="Necklaces and bracelets. Order on WhatsApp." />
   <style>
     :root {
       --bg: #fdfaf5;
@@ -143,6 +146,24 @@
       background: #1f1419; color: #d8ccc5;
     }
     footer strong { color: #f6e2b8; }
+    html { scroll-behavior: smooth; }
+    #customizer, #catalog { scroll-margin-top: 70px; }
+    select, textarea, input { font-size: 16px !important; }
+    input.field { width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--border); }
+    :focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+    .line { display: flex; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .86rem; }
+    .line span:first-child { flex: 1; }
+    .line button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+    .total { font-weight: 800; margin-top: 10px; }
+    .empty { color: var(--muted); padding: 10px 0; }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card-body { padding: 10px; }
+      .cat-label, .qty { display: none; }
+      .card-top { flex-wrap: wrap; }
+      .search-box, #sortSelect { max-width: none; width: 100%; }
+    }
+    #sortSelect { width: auto; }
   </style>
 </head>
 <body>
@@ -151,7 +172,7 @@
       <img class="brand-logo" src="logo.png" onerror="this.style.display='none';" alt="JAVAZ JEWELS TRUST" />
       <span class="brand-text">JAVAZ JEWELS</span>
     </div>
-    <a class="btn" href="#customizer">Order Now</a>
+    <a class="btn" href="#customizer">Cart (<span id="cartCount">0</span>)</a>
   </header>
 
   <section class="hero">
@@ -161,6 +182,7 @@
     <h1>Minimal. Timeless. Radiant.</h1>
     <p>Stainless Steel Anti-Tarnish Jewelry • Browse our curated collection and order directly on WhatsApp.</p>
     <a class="btn-light" href="#catalog">View Collection (38)</a>
+    <p style="margin:16px 0 0"><a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8">Follow us on Instagram @javaz.jewels</a></p>
   </section>
 
   <main class="container" id="catalog">
@@ -171,17 +193,18 @@
         <button class="tab" data-cat="Bracelets">Bracelets</button>
         <button class="tab" data-cat="C Bracelets">C Bracelets</button>
       </div>
-      <input type="text" id="searchInput" class="search-box" placeholder="Search by SKU or product name..." />
+      <input type="text" id="searchInput" class="search-box" placeholder="Search by SKU or product name..." aria-label="Search" />
+      <select id="sortSelect" aria-label="Sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
     </div>
 
     <div class="grid" id="productGrid"></div>
 
     <section class="panel" id="customizer">
-      <h2 style="font-size: 1.25rem; margin-bottom: 4px; color: var(--ink);">Customize &amp; Order via WhatsApp</h2>
-      <p style="color: var(--muted); font-size: 0.86rem;">Select a product, choose packaging, and send your order directly.</p>
-
-      <label for="productSelect">Product (SKU)</label>
-      <select id="productSelect"></select>
+      <h2 style="font-size:1.25rem">Your order</h2>
+      <div id="cartList" aria-live="polite"></div>
+      <label for="custName">Name</label><input class="field" id="custName" autocomplete="name" />
+      <label for="custPin">PIN code</label><input class="field" id="custPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" oninput="renderCart()" />
+      <label for="custAddress">Delivery address</label><textarea id="custAddress" rows="3" autocomplete="street-address"></textarea>
 
       <label for="packagingSelect">Packaging Preference</label>
       <select id="packagingSelect">
@@ -191,7 +214,7 @@
       </select>
 
       <label for="customNote">Custom Note (Quantity / Gift Note / Special Request)</label>
-      <textarea id="customNote" rows="3" placeholder="Example: Qty 1, gift wrap"></textarea>
+      <textarea id="customNote" rows="3" placeholder="Example: gift wrap"></textarea>
 
       <div class="row">
         <button class="btn" type="button" onclick="sendWhatsApp()">Send WhatsApp Order</button>
@@ -202,11 +225,13 @@
 
   <footer>
     <strong>JAVAZ JEWELS TRUST</strong> • Bodinayakanur, Tamil Nadu<br />
-    WhatsApp: +91 63806 30421
+    WhatsApp: +91 63806 30421<br />
+    Instagram: <a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8">@javaz.jewels</a>
   </footer>
 
   <script>
-    const products = [
+    const API_URL = "https://script.google.com/macros/s/AKfycby7JK5VdnLlev4ou2CqU-Rh_p6TVBSqZm7rZu7BRUiOSvqcUgL5V5NwsUHp_0mTt5zN/exec";
+    let products = [
       { sku: "JAV-NK-001", category: "Necklaces", name: "Gold Pink Stone Floral Necklace & Earring Set", price: 399, qty: 2, status: "In Stock", img: "images/JAV-NK-001.jpg" },
       { sku: "JAV-NK-002", category: "Necklaces", name: "Gold Plated Snake Chain with Heart Pendant", price: 299, qty: 3, status: "In Stock", img: "images/JAV-NK-002.png" },
       { sku: "JAV-NK-003", category: "Necklaces", name: "Gold Bow Charm Beaded Necklace", price: 280, qty: 2, status: "In Stock", img: "images/JAV-NK-003.jpg" },
@@ -249,7 +274,6 @@
 
     let activeCategory = "All";
     const grid = document.getElementById("productGrid");
-    const select = document.getElementById("productSelect");
     const searchInput = document.getElementById("searchInput");
 
     function badgeClass(status) {
@@ -258,15 +282,46 @@
       return "out-of-stock";
     }
 
-    function populateSelect() {
-      select.innerHTML = "";
-      products.forEach((p, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = `${p.sku} — ${p.name} (₹${p.price})${p.qty === 0 ? " [Out of Stock]" : ""}`;
-        select.appendChild(opt);
-      });
+    let cart = {};
+    try { cart = JSON.parse(localStorage.getItem("javazCart")) || {}; } catch (e) {}
+    products.forEach(p => { p.status = p.qty === 0 ? "Out of Stock" : p.qty === 1 ? "Low Stock" : "In Stock"; });
+    const bySku = sku => products.find(p => p.sku === sku);
+
+    function imgFail(el) {
+      const png = "images/" + el.dataset.sku + ".png";
+      if (!el.dataset.tried && el.getAttribute("src") !== png) { el.dataset.tried = 1; el.src = png; return; }
+      el.style.display = "none"; el.nextElementSibling.style.display = "block";
     }
+
+    // Delivery charge per order (up to 500 g). Change the amounts here.
+    const SHIP_LOCAL = 50, SHIP_TN = 90, SHIP_OTHER = 110;
+    function shipping() {
+      const pin = document.getElementById("custPin").value.trim();
+      if (!/^[1-9][0-9]{5}$/.test(pin)) return null;
+      if (/^625[56]/.test(pin)) return SHIP_LOCAL; // Theni area
+      return /^6[0-4]/.test(pin) ? SHIP_TN : SHIP_OTHER;
+    }
+
+    function renderCart() {
+      let total = 0, count = 0, html = "";
+      Object.keys(cart).forEach(sku => {
+        const p = bySku(sku);
+        const n = p ? Math.min(cart[sku], p.qty) : 0;
+        if (n < 1) { delete cart[sku]; return; }
+        cart[sku] = n; total += n * p.price; count += n;
+        html += `<div class="line"><span>${p.name}<br/><small>${sku} · ₹${p.price}</small></span>
+          <button type="button" aria-label="Remove one" onclick="changeQty('${sku}',-1)">−</button><b>${n}</b>
+          <button type="button" aria-label="Add one" onclick="changeQty('${sku}',1)" ${n >= p.qty ? "disabled" : ""}>+</button></div>`;
+      });
+      document.getElementById("cartList").innerHTML = count
+        ? html + `<div class="total">Items: ₹${total}<br/>${shipping() === null ? "Enter your PIN code to see the delivery charge" : "Delivery: ₹" + shipping() + "<br/>Total: ₹" + (total + shipping())}</div>`
+        : '<p class="empty">Your cart is empty. Tap “Add” on any product.</p>';
+      document.getElementById("cartCount").textContent = count;
+      try { localStorage.setItem("javazCart", JSON.stringify(cart)); } catch (e) {}
+      return total;
+    }
+
+    function changeQty(sku, d) { cart[sku] = (cart[sku] || 0) + d; renderCart(); renderGrid(); }
 
     function renderGrid() {
       const q = searchInput.value.trim().toLowerCase();
@@ -276,11 +331,14 @@
         .filter(p => (activeCategory === "All" || p.category === activeCategory))
         .filter(p => p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q));
 
+      const sort = document.getElementById("sortSelect").value;
+      if (sort) filtered.sort((a, b) => sort === "low" ? a.price - b.price : b.price - a.price);
+      if (!filtered.length) grid.innerHTML = '<p class="empty">No products found. Try another name or SKU.</p>';
+
       filtered.forEach(p => {
         const isOut = p.qty === 0;
-        const imgTag = p.img
-          ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="img-placeholder" style="display:none;">${p.sku}<br/>Photo coming soon</div>`
-          : `<div class="img-placeholder">${p.sku}<br/>Photo coming soon</div>`;
+        const full = (cart[p.sku] || 0) >= p.qty;
+        const imgTag = `<img src="${p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" loading="lazy" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>`;
 
         grid.innerHTML += `
           <div class="card">
@@ -297,10 +355,10 @@
               <div>
                 <div class="price-row">
                   <span class="price">₹${p.price}</span>
-                  <span class="qty">Stock: ${p.qty}</span>
+                  <span class="qty">${p.qty === 1 ? "Only 1 left" : ""}</span>
                 </div>
-                <button class="btn-outline" ${isOut ? "disabled" : ""} onclick="pickProduct(${p.idx})">
-                  ${isOut ? "Out of Stock" : "Select"}
+                <button class="btn-outline" ${full ? "disabled" : ""} onclick="changeQty('${p.sku}',1)">
+                  ${isOut ? "Out of Stock" : cart[p.sku] ? "In cart (" + cart[p.sku] + ")" : "Add"}
                 </button>
               </div>
             </div>
@@ -308,21 +366,19 @@
       });
     }
 
-    function pickProduct(idx) {
-      select.value = idx;
-      document.getElementById("customizer").scrollIntoView({ behavior: "smooth" });
-    }
-
     function sendWhatsApp() {
-      const p = products[select.value];
-      const pack = document.getElementById("packagingSelect").value;
-      const note = document.getElementById("customNote").value.trim() || "None";
-      const msg = `Hello JAVAZ JEWELS TRUST, I want to order:\nItem: ${p.sku} - ${p.name} (₹${p.price})\nPackaging: ${pack}\nNote: ${note}`;
-
+      const val = id => document.getElementById(id).value.trim();
+      const total = renderCart();
       const preview = document.getElementById("previewText");
       preview.style.display = "block";
+      if (!total) { preview.textContent = "Add at least one product to your cart."; return; }
+      if (shipping() === null) { preview.textContent = "Enter a valid 6-digit PIN code."; return; }
+      if (!val("custName") || !val("custAddress")) { preview.textContent = "Enter your name and delivery address."; return; }
+      const items = Object.entries(cart).map(([sku, n]) => `${sku} - ${bySku(sku).name} × ${n} = ₹${n * bySku(sku).price}`).join("\n");
+      const msg = `Hello JAVAZ JEWELS TRUST, I want to order:\n${items}\nItems: ₹${total}\nDelivery: ₹${shipping()}\nTotal: ₹${total + shipping()}\nPackaging: ${val("packagingSelect")}\nName: ${val("custName")}\nAddress: ${val("custAddress")} - ${val("custPin")}\nNote: ${val("customNote") || "None"}`;
       preview.textContent = msg;
-
+      if (API_URL) fetch(API_URL, { method: "POST", mode: "no-cors", keepalive: true,
+        body: JSON.stringify({ cart, name: val("custName"), address: val("custAddress"), pin: val("custPin"), delivery: shipping() }) }).catch(() => {});
       window.open(`https://wa.me/916380630421?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
@@ -337,8 +393,23 @@
 
     searchInput.addEventListener("input", renderGrid);
 
-    populateSelect();
+    document.getElementById("sortSelect").addEventListener("change", renderGrid);
+    const savedCart = JSON.stringify(cart);
+    function refresh() {
+      products.forEach(p => { p.status = p.qty === 0 ? "Out of Stock" : p.qty === 1 ? "Low Stock" : "In Stock"; });
+      document.querySelector('.tab[data-cat="All"]').textContent = `All (${products.length})`;
+      document.querySelector(".btn-light").textContent = `View Collection (${products.length})`;
+      renderCart();
+      renderGrid();
+    }
+    renderCart();
     renderGrid();
+    if (API_URL) fetch(API_URL).then(r => r.json()).then(list => {
+      if (!list.length) return;
+      products = list;
+      cart = Object.assign(JSON.parse(savedCart), cart);
+      refresh();
+    }).catch(() => {});
   </script>
 </body>
 </html>
