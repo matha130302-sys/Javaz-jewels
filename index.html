@@ -23,56 +23,103 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--ink); line-height: 1.5; }
 
+    /* Top Announcement Strip */
+    .announcement-bar {
+      background: #1f1419; color: #f6e2b8; text-align: center;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.4px;
+      padding: 6px 12px;
+    }
+
     header {
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 0; z-index: 30;
       background: rgba(253, 250, 245, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
     }
-    .brand-logo-container { display: flex; align-items: center; gap: 10px; }
-    .brand-logo { height: 44px; width: auto; object-fit: contain; border-radius: 6px; }
-    .brand-text { color: var(--ink); font-weight: 800; letter-spacing: 1.8px; font-size: 0.98rem; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .menu-btn {
+      background: transparent; border: none; font-size: 1.5rem; color: var(--ink);
+      cursor: pointer; padding: 2px 6px; line-height: 1; border-radius: 6px;
+    }
+    .brand-logo-container { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .brand-logo { height: 38px; width: auto; object-fit: contain; border-radius: 6px; }
+    .brand-text { color: var(--ink); font-weight: 800; letter-spacing: 1.4px; font-size: 0.94rem; }
+
+    /* Slide-out Drawer Menu */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(31, 20, 25, 0.5);
+      z-index: 50; display: none; opacity: 0; transition: opacity 0.25s ease;
+    }
+    .drawer-overlay.open { display: block; opacity: 1; }
+    .drawer {
+      position: fixed; top: 0; left: -290px; width: 280px; max-width: 82vw; height: 100%;
+      background: #ffffff; z-index: 60; padding: 20px 18px;
+      display: flex; flex-direction: column; gap: 6px;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+      transition: left 0.25s ease; overflow-y: auto;
+    }
+    .drawer.open { left: 0; }
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .drawer-title { font-weight: 800; letter-spacing: 1px; color: var(--ink); font-size: 0.95rem; }
+    .close-btn {
+      background: transparent; border: none; font-size: 1.5rem; color: var(--muted);
+      cursor: pointer; line-height: 1; padding: 2px 6px;
+    }
+    .drawer a, .drawer button.drawer-link {
+      text-align: left; background: transparent; border: none; width: 100%;
+      padding: 11px 10px; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+      color: var(--ink); text-decoration: none; cursor: pointer; display: block;
+    }
+    .drawer a:hover, .drawer button.drawer-link:hover { background: var(--surface); color: var(--gold-dark); }
+    .drawer-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .drawer-section-label {
+      font-size: 0.72rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 10px;
+    }
 
     .hero {
-      padding: 42px 18px; text-align: center;
+      padding: 36px 18px; text-align: center;
       background: var(--hero-bg); color: #fff8ef;
       border-bottom: 3px solid var(--gold);
     }
     .hero-logo-box {
       display: inline-block; background: #ffffff; padding: 10px 16px;
-      border-radius: 14px; margin-bottom: 16px;
+      border-radius: 14px; margin-bottom: 14px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
-    .hero-logo { height: 64px; width: auto; display: block; object-fit: contain; }
-    .hero h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 8px; color: #f6e2b8; }
-    .hero p { color: #e8ddd5; max-width: 560px; margin: 0 auto 22px; font-size: 0.94rem; }
+    .hero-logo { height: 58px; width: auto; display: block; object-fit: contain; }
+    .hero h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 8px; color: #f6e2b8; }
+    .hero p { color: #e8ddd5; max-width: 560px; margin: 0 auto 20px; font-size: 0.92rem; }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px 14px; }
 
     .controls {
       display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .tab {
       background: #ffffff; color: var(--ink); border: 1px solid var(--border);
-      border-radius: 999px; padding: 8px 14px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
       transition: all 0.2s ease;
     }
     .tab:hover { border-color: var(--gold); color: var(--gold-dark); }
     .tab.active { background: var(--ink); color: #f6e2b8; border-color: var(--ink); }
 
     .search-box {
-      padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
-      font-size: 0.88rem; min-width: 220px; flex: 1; max-width: 320px; background: #ffffff;
+      padding: 9px 14px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 0.88rem; min-width: 200px; flex: 1; max-width: 320px; background: #ffffff;
     }
     .search-box:focus { outline: none; border-color: var(--gold); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(36, 25, 30, 0.04); transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 12px rgba(36, 25, 30, 0.04); transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .card:hover { transform: translateY(-2px); border-color: var(--gold); }
 
@@ -80,34 +127,35 @@
       width: 100%; aspect-ratio: 1 / 1; background: #f9f5ef;
       display: flex; align-items: center; justify-content: center;
       overflow: hidden; border-bottom: 1px solid var(--border); position: relative;
+      cursor: pointer;
     }
     .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .img-placeholder {
-      font-size: 0.78rem; color: var(--muted); text-align: center; padding: 12px;
+      font-size: 0.76rem; color: var(--muted); text-align: center; padding: 12px;
       font-weight: 600; letter-spacing: 0.6px;
     }
-
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .sku { font-size: 0.72rem; color: var(--gold-dark); font-weight: 800; letter-spacing: 0.8px; }
-    .badge {
-      font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    .card-badge-float {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 0.62rem; font-weight: 700; padding: 3px 7px; border-radius: 999px;
       text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .badge.in-stock { background: #e8f5ee; color: #1b6b3a; border: 1px solid #b9e0c8; }
     .badge.low-stock { background: #fff4e0; color: #9c6200; border: 1px solid #f0d096; }
-    .badge.out-of-stock { background: #f3eff0; color: #8c7b82; border: 1px solid #dcd3d6; }
+    .badge.out-of-stock { background: #f3eff0; color: #6e5d64; border: 1px solid #dcd3d6; }
 
-    .cat-label { font-size: 0.72rem; color: var(--rose); font-weight: 600; margin-top: 2px; }
-    .card h3 { font-size: 0.95rem; margin-top: 4px; color: var(--ink); line-height: 1.35; }
-    .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
-    .qty { font-size: 0.78rem; color: var(--muted); }
+    .card-body { padding: 11px; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; }
+    .card-title-btn {
+      background: transparent; border: none; text-align: left; cursor: pointer; padding: 0;
+      width: 100%;
+    }
+    .card h3 { font-size: 0.9rem; color: var(--ink); line-height: 1.32; font-weight: 600; }
+    .sku-subtle { font-size: 0.68rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; display: block; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .price { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
 
     .btn {
       background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #ffffff; border: none; border-radius: 9px; padding: 10px 16px;
-      font-weight: 700; font-size: 0.88rem; cursor: pointer; text-decoration: none;
+      color: #ffffff; border: none; border-radius: 9px; padding: 9px 14px;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none;
       display: inline-block; text-align: center;
     }
     .btn-light {
@@ -117,16 +165,62 @@
     }
     .btn-outline {
       background: #ffffff; color: var(--ink); border: 1.5px solid var(--gold);
-      border-radius: 9px; padding: 8px 12px; font-weight: 700; cursor: pointer; width: 100%;
+      border-radius: 8px; padding: 7px 10px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; width: 100%;
     }
     .btn-outline:hover:not(:disabled) { background: var(--ink); color: #f6e2b8; border-color: var(--ink); }
     .btn-outline:disabled {
       border-color: #dcd3d6; color: #9c8f94; cursor: not-allowed; background: var(--surface);
     }
 
+    /* Quick View Modal Popup */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(31, 20, 25, 0.6);
+      z-index: 70; display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #ffffff; border-radius: 16px; max-width: 460px; width: 100%;
+      max-height: 90vh; overflow-y: auto; position: relative;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+    }
+    .modal-close {
+      position: absolute; top: 10px; right: 10px; z-index: 2;
+      background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border);
+      width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--ink);
+    }
+    .modal-img-wrap {
+      width: 100%; aspect-ratio: 1 / 1; background: #f9f5ef;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .modal-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-body { padding: 18px; }
+    .modal-cat { font-size: 0.72rem; font-weight: 700; color: var(--rose); text-transform: uppercase; letter-spacing: 0.6px; }
+    .modal-title { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin: 4px 0 8px; line-height: 1.3; }
+    .modal-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-price { font-size: 1.3rem; font-weight: 800; color: var(--ink); }
+    .modal-spec {
+      background: var(--surface); border-radius: 10px; padding: 10px 12px;
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5;
+    }
+    .related-section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .related-title { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .related-card {
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      cursor: pointer; background: #fff; text-align: left; padding: 0;
+    }
+    .related-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+    .related-card-info { padding: 5px 6px; font-size: 0.7rem; line-height: 1.25; }
+    .related-card-name { color: var(--ink); font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .related-card-price { color: var(--gold-dark); font-weight: 800; margin-top: 2px; }
+
     .panel {
-      margin-top: 34px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px;
+      margin-top: 30px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
     }
     label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--ink); margin-top: 12px; margin-bottom: 5px; }
     select, textarea {
@@ -148,7 +242,7 @@
     }
     details.policy-item[open] { border-color: var(--gold); }
     details.policy-item summary {
-      font-weight: 700; font-size: 0.94rem; color: var(--ink); cursor: pointer;
+      font-weight: 700; font-size: 0.92rem; color: var(--ink); cursor: pointer;
       list-style: none; display: flex; justify-content: space-between; align-items: center;
     }
     details.policy-item summary::-webkit-details-marker { display: none; }
@@ -158,7 +252,7 @@
     details.policy-item[open] summary::after { content: "−"; }
     .policy-content {
       margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
-      font-size: 0.86rem; color: var(--muted); line-height: 1.6;
+      font-size: 0.85rem; color: var(--muted); line-height: 1.6;
     }
     .policy-content ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
     .policy-content strong { color: var(--ink); }
@@ -168,11 +262,25 @@
     }
 
     footer {
-      text-align: center; color: var(--muted); font-size: 0.82rem;
-      padding: 26px 16px; border-top: 2px solid var(--gold); margin-top: 36px;
       background: #1f1419; color: #d8ccc5;
+      padding: 28px 16px; border-top: 2px solid var(--gold); margin-top: 34px;
+      font-size: 0.82rem;
     }
-    footer strong { color: #f6e2b8; }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px;
+      text-align: left;
+    }
+    .footer-col h4 { color: #f6e2b8; font-size: 0.9rem; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .footer-col a {
+      display: block; color: #d8ccc5; text-decoration: none; margin-bottom: 6px; font-size: 0.82rem;
+    }
+    .footer-col a:hover { color: #f6e2b8; }
+    .footer-bottom {
+      text-align: center; margin-top: 20px; padding-top: 14px;
+      border-top: 1px solid rgba(246, 226, 184, 0.2); font-size: 0.78rem; color: #b8aba4;
+    }
+
     html { scroll-behavior: smooth; }
     #customizer, #catalog, #policies { scroll-margin-top: 70px; }
     select, textarea, input { font-size: 16px !important; }
@@ -185,31 +293,58 @@
     .empty { color: var(--muted); padding: 10px 0; }
     @media (max-width: 560px) {
       .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .card-body { padding: 10px; }
-      .cat-label, .qty { display: none; }
-      .card-top { flex-wrap: wrap; }
+      .card-body { padding: 9px; }
       .search-box, #sortSelect { max-width: none; width: 100%; }
     }
     #sortSelect { width: auto; }
   </style>
 </head>
 <body>
+  <div class="announcement-bar">316L Stainless Steel Anti-Tarnish • Direct WhatsApp Order</div>
+
   <header>
-    <div class="brand-logo-container">
-      <img class="brand-logo" src="logo.png" onerror="this.style.display='none';" alt="JAVAZ JEWELS TRUST" />
-      <span class="brand-text">JAVAZ JEWELS</span>
+    <div class="header-left">
+      <button class="menu-btn" type="button" aria-label="Open menu" onclick="toggleDrawer(true)">&#9776;</button>
+      <a href="#top" class="brand-logo-container">
+        <img class="brand-logo" src="logo.png" onerror="this.style.display='none';" alt="JAVAZ JEWELS TRUST" />
+        <span class="brand-text">JAVAZ JEWELS</span>
+      </a>
     </div>
     <a class="btn" href="#customizer">Cart (<span id="cartCount">0</span>)</a>
   </header>
 
-  <section class="hero">
+  <!-- Slide-out Menu Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+  <nav class="drawer" id="sideDrawer" aria-label="Store Menu">
+    <div class="drawer-header">
+      <span class="drawer-title">JAVAZ JEWELS</span>
+      <button class="close-btn" type="button" aria-label="Close menu" onclick="toggleDrawer(false)">&times;</button>
+    </div>
+    <a href="#top" onclick="selectFromMenu('All')">Home</a>
+    <div class="drawer-section-label">Categories</div>
+    <button type="button" class="drawer-link" onclick="selectFromMenu('All')">All Collection</button>
+    <button type="button" class="drawer-link" onclick="selectFromMenu('Necklaces')">Necklaces</button>
+    <button type="button" class="drawer-link" onclick="selectFromMenu('Bracelets')">Bracelets</button>
+    <button type="button" class="drawer-link" onclick="selectFromMenu('C Bracelets')">C Bracelets</button>
+    <div class="drawer-divider"></div>
+    <div class="drawer-section-label">Help &amp; Info</div>
+    <a href="#customizer" onclick="toggleDrawer(false)">Your Cart / Order</a>
+    <a href="#policies" onclick="openPolicy(0)">Anti-Tarnish Care Tips</a>
+    <a href="#policies" onclick="openPolicy(1)">Cancellation &amp; Packing Fee</a>
+    <a href="#policies" onclick="openPolicy(2)">Returns &amp; Damaged Items</a>
+    <a href="#policies" onclick="openPolicy(3)">Shipping &amp; Payment Info</a>
+    <div class="drawer-divider"></div>
+    <a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener">Instagram @javaz.jewels</a>
+  </nav>
+
+  <section class="hero" id="top">
     <div class="hero-logo-box">
       <img class="hero-logo" src="logo.png" onerror="this.parentElement.style.display='none';" alt="JAVAZ JEWELS TRUST Logo" />
     </div>
     <h1>Minimal. Timeless. Radiant.</h1>
     <p>Stainless Steel Anti-Tarnish Jewelry • Browse our curated collection and order directly on WhatsApp.</p>
     <a class="btn-light" href="#catalog">View Collection (38)</a>
-    <p style="margin:16px 0 0"><a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8">Follow us on Instagram @javaz.jewels</a></p>
+    <p style="margin:14px 0 0"><a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8; font-size:0.86rem;">Follow us on Instagram @javaz.jewels</a></p>
   </section>
 
   <main class="container" id="catalog">
@@ -300,11 +435,58 @@
     </section>
   </main>
 
+  <!-- Quick View Product Popup Modal -->
+  <div class="modal-overlay" id="quickViewOverlay" onclick="closeQuickView(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <button class="modal-close" type="button" aria-label="Close popup" onclick="closeQuickView()">&times;</button>
+      <div class="modal-img-wrap" id="qvImgWrap"></div>
+      <div class="modal-body">
+        <div class="modal-cat" id="qvCat"></div>
+        <h3 class="modal-title" id="qvTitle"></h3>
+        <div class="modal-meta">
+          <span class="modal-price" id="qvPrice"></span>
+          <span class="sku-subtle" id="qvSku" style="font-size:0.76rem"></span>
+        </div>
+        <div class="modal-spec">
+          <strong>Material:</strong> 316L Stainless Steel • Anti-Tarnish PVD Gold<br />
+          <strong>Stock:</strong> <span id="qvStockText"></span>
+        </div>
+        <button class="btn" id="qvAddBtn" type="button" style="width:100%; padding:11px; font-size:0.94rem;">Add to Cart</button>
+
+        <div class="related-section" id="qvRelatedWrap">
+          <div class="related-title">You may also like</div>
+          <div class="related-grid" id="qvRelatedGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <strong>JAVAZ JEWELS TRUST</strong> • Bodinayakanur, Tamil Nadu<br />
-    WhatsApp: +91 63806 30421<br />
-    Instagram: <a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8">@javaz.jewels</a><br />
-    <a href="#policies" style="color:#f6e2b8; text-decoration:none; display:inline-block; margin-top:8px;">Care Tips &amp; Store Policies</a>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#catalog" onclick="selectFromMenu('All')">All Collection</a>
+        <a href="#catalog" onclick="selectFromMenu('Necklaces')">Necklaces</a>
+        <a href="#catalog" onclick="selectFromMenu('Bracelets')">Bracelets</a>
+        <a href="#catalog" onclick="selectFromMenu('C Bracelets')">C Bracelets</a>
+      </div>
+      <div class="footer-col">
+        <h4>Policies &amp; Care</h4>
+        <a href="#policies" onclick="openPolicy(0)">Anti-Tarnish Care Tips</a>
+        <a href="#policies" onclick="openPolicy(1)">Cancellation &amp; Packing Fee</a>
+        <a href="#policies" onclick="openPolicy(2)">Returns &amp; Unboxing Video</a>
+        <a href="#policies" onclick="openPolicy(3)">Shipping &amp; Payment Info</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="https://wa.me/916380630421" target="_blank" rel="noopener">WhatsApp: +91 63806 30421</a>
+        <a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener">Instagram: @javaz.jewels</a>
+        <span style="display:block; color:#b8aba4; margin-top:4px;">Bodinayakanur, Tamil Nadu</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <strong>JAVAZ JEWELS TRUST</strong> • Anti-Tarnish Stainless Steel Jewelry
+    </div>
   </footer>
 
   <script>
@@ -354,10 +536,24 @@
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
 
-    function badgeClass(status) {
-      if (status === "In Stock") return "in-stock";
-      if (status === "Low Stock") return "low-stock";
-      return "out-of-stock";
+    function toggleDrawer(open) {
+      document.getElementById("drawerOverlay").classList.toggle("open", open);
+      document.getElementById("sideDrawer").classList.toggle("open", open);
+    }
+
+    function selectFromMenu(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === cat));
+      toggleDrawer(false);
+      renderGrid();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openPolicy(idx) {
+      toggleDrawer(false);
+      const items = document.querySelectorAll("details.policy-item");
+      items.forEach((d, i) => d.open = (i === idx));
+      document.getElementById("policies").scrollIntoView({ behavior: "smooth" });
     }
 
     let cart = {};
@@ -368,15 +564,16 @@
     function imgFail(el) {
       const png = "images/" + el.dataset.sku + ".png";
       if (!el.dataset.tried && el.getAttribute("src") !== png) { el.dataset.tried = 1; el.src = png; return; }
-      el.style.display = "none"; el.nextElementSibling.style.display = "block";
+      el.style.display = "none";
+      if (el.nextElementSibling) el.nextElementSibling.style.display = "block";
     }
 
-    // Delivery charge per order (up to 500 g). Change the amounts here.
+    // Delivery charge per order (up to 500 g).
     const SHIP_LOCAL = 50, SHIP_TN = 90, SHIP_OTHER = 110;
     function shipping() {
       const pin = document.getElementById("custPin").value.trim();
       if (!/^[1-9][0-9]{5}$/.test(pin)) return null;
-      if (/^625[56]/.test(pin)) return SHIP_LOCAL; // Theni area
+      if (/^625[56]/.test(pin)) return SHIP_LOCAL;
       return /^6[0-4]/.test(pin) ? SHIP_TN : SHIP_OTHER;
     }
 
@@ -399,7 +596,58 @@
       return total;
     }
 
-    function changeQty(sku, d) { cart[sku] = (cart[sku] || 0) + d; renderCart(); renderGrid(); }
+    function changeQty(sku, d) {
+      cart[sku] = (cart[sku] || 0) + d;
+      renderCart();
+      renderGrid();
+    }
+
+    function openQuickView(sku) {
+      const p = bySku(sku);
+      if (!p) return;
+      document.getElementById("qvCat").textContent = p.category;
+      document.getElementById("qvTitle").textContent = p.name;
+      document.getElementById("qvPrice").textContent = "₹" + p.price;
+      document.getElementById("qvSku").textContent = p.sku;
+      document.getElementById("qvStockText").textContent = p.qty === 0 ? "Out of Stock" : p.qty === 1 ? "Only 1 left" : "In Stock (" + p.qty + " available)";
+      document.getElementById("qvImgWrap").innerHTML = `<img src="${p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>`;
+
+      const addBtn = document.getElementById("qvAddBtn");
+      const full = (cart[p.sku] || 0) >= p.qty;
+      addBtn.disabled = full;
+      addBtn.textContent = p.qty === 0 ? "Out of Stock" : cart[p.sku] ? "In cart (" + cart[p.sku] + ") — Add more" : "Add to Cart";
+      addBtn.onclick = () => {
+        if (!full) {
+          changeQty(p.sku, 1);
+          openQuickView(p.sku);
+        }
+      };
+
+      // Related Items ("You may also like")
+      const related = products.filter(x => x.category === p.category && x.sku !== p.sku && x.qty > 0).slice(0, 3);
+      const relWrap = document.getElementById("qvRelatedWrap");
+      const relGrid = document.getElementById("qvRelatedGrid");
+      if (related.length) {
+        relWrap.style.display = "block";
+        relGrid.innerHTML = related.map(r => `
+          <button type="button" class="related-card" onclick="openQuickView('${r.sku}')">
+            <img src="${r.img || "images/" + r.sku + ".jpg"}" data-sku="${r.sku}" alt="${r.name}" onerror="imgFail(this)" />
+            <div class="related-card-info">
+              <div class="related-card-name">${r.name}</div>
+              <div class="related-card-price">₹${r.price}</div>
+            </div>
+          </button>`).join("");
+      } else {
+        relWrap.style.display = "none";
+      }
+
+      document.getElementById("quickViewOverlay").classList.add("open");
+    }
+
+    function closeQuickView(e) {
+      if (e && e.target !== document.getElementById("quickViewOverlay")) return;
+      document.getElementById("quickViewOverlay").classList.remove("open");
+    }
 
     function renderGrid() {
       const q = searchInput.value.trim().toLowerCase();
@@ -416,24 +664,24 @@
       filtered.forEach(p => {
         const isOut = p.qty === 0;
         const full = (cart[p.sku] || 0) >= p.qty;
-        const imgTag = `<img src="${p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" loading="lazy" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>`;
+        const badgeHtml = isOut
+          ? `<span class="badge out-of-stock card-badge-float">Sold Out</span>`
+          : p.qty === 1
+            ? `<span class="badge low-stock card-badge-float">Only 1 left</span>`
+            : "";
+        const imgTag = `<img src="${p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" loading="lazy" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>${badgeHtml}`;
 
         grid.innerHTML += `
           <div class="card">
-            <div class="img-wrap">${imgTag}</div>
+            <div class="img-wrap" onclick="openQuickView('${p.sku}')">${imgTag}</div>
             <div class="card-body">
-              <div>
-                <div class="card-top">
-                  <span class="sku">${p.sku}</span>
-                  <span class="badge ${badgeClass(p.status)}">${p.status}</span>
-                </div>
-                <div class="cat-label">${p.category}</div>
+              <button type="button" class="card-title-btn" onclick="openQuickView('${p.sku}')">
+                <span class="sku-subtle">${p.sku}</span>
                 <h3>${p.name}</h3>
-              </div>
+              </button>
               <div>
                 <div class="price-row">
                   <span class="price">₹${p.price}</span>
-                  <span class="qty">${p.qty === 1 ? "Only 1 left" : ""}</span>
                 </div>
                 <button class="btn-outline" ${full ? "disabled" : ""} onclick="changeQty('${p.sku}',1)">
                   ${isOut ? "Out of Stock" : cart[p.sku] ? "In cart (" + cart[p.sku] + ")" : "Add"}
@@ -470,8 +718,8 @@
     });
 
     searchInput.addEventListener("input", renderGrid);
-
     document.getElementById("sortSelect").addEventListener("change", renderGrid);
+
     const savedCart = JSON.stringify(cart);
     function refresh() {
       products.forEach(p => { p.status = p.qty === 0 ? "Out of Stock" : p.qty === 1 ? "Low Stock" : "In Stock"; });
