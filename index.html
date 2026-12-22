@@ -612,7 +612,7 @@
         const n = p ? Math.min(cart[sku], p.qty) : 0;
         if (n < 1) { delete cart[sku]; return; }
         cart[sku] = n; total += n * p.price; count += n;
-        html += `<div class="line"><span>${p.name}<br/><small>${sku} · ₹${p.price}</small></span>
+        html += `<div class="line"><span>${p.name}<br/><small>${sku} • ${p.category} · ₹${p.price}</small></span>
           <button type="button" aria-label="Remove one" onclick="changeQty('${sku}',-1)">−</button><b>${n}</b>
           <button type="button" aria-label="Add one" onclick="changeQty('${sku}',1)" ${n >= p.qty ? "disabled" : ""}>+</button></div>`;
       });
@@ -684,7 +684,7 @@
       const filtered = products
         .map((p, idx) => ({ ...p, idx }))
         .filter(p => (activeCategory === "All" || p.category === activeCategory))
-        .filter(p => p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q));
+        .filter(p => p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
 
       const sort = document.getElementById("sortSelect").value;
       if (sort) filtered.sort((a, b) => sort === "low" ? a.price - b.price : b.price - a.price);
@@ -705,7 +705,7 @@
             <div class="img-wrap" onclick="openQuickView('${p.sku}')">${imgTag}</div>
             <div class="card-body">
               <button type="button" class="card-title-btn" onclick="openQuickView('${p.sku}')">
-                <span class="sku-subtle">${p.sku}</span>
+                <span class="sku-subtle">${p.sku} • ${p.category}</span>
                 <h3>${p.name}</h3>
               </button>
               <div>
