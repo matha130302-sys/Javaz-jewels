@@ -562,8 +562,10 @@
     const bySku = sku => products.find(p => p.sku === sku);
 
     function imgFail(el) {
-      const png = "images/" + el.dataset.sku + ".png";
-      if (!el.dataset.tried && el.getAttribute("src") !== png) { el.dataset.tried = 1; el.src = png; return; }
+      const sku = el.dataset.sku;
+      const list = ["images/", ""].flatMap(dir => [".jpg", ".png", ".jpeg"].map(ext => dir + sku + ext));
+      const i = Number(el.dataset.tried || 0);
+      if (i < list.length) { el.dataset.tried = i + 1; el.src = list[i]; return; }
       el.style.display = "none";
       if (el.nextElementSibling) el.nextElementSibling.style.display = "block";
     }
