@@ -765,7 +765,13 @@
     renderGrid();
     if (API_URL) fetch(API_URL).then(r => r.json()).then(list => {
       if (!list.length) return;
-      products = list;
+      const stockMap = {};
+      list.forEach(item => { if (item && item.sku) stockMap[item.sku] = item; });
+      products.forEach(p => {
+        if (stockMap[p.sku] !== undefined && typeof stockMap[p.sku].qty === "number") {
+          p.qty = stockMap[p.sku].qty;
+        }
+      });
       cart = Object.assign(JSON.parse(savedCart), cart);
       refresh();
     }).catch(() => {});
