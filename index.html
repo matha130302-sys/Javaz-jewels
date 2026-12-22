@@ -140,6 +140,33 @@
       white-space: pre-line; display: none;
     }
 
+    /* Policy & Care Accordion Section */
+    .policy-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    details.policy-item {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; transition: border-color 0.2s ease;
+    }
+    details.policy-item[open] { border-color: var(--gold); }
+    details.policy-item summary {
+      font-weight: 700; font-size: 0.94rem; color: var(--ink); cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.policy-item summary::-webkit-details-marker { display: none; }
+    details.policy-item summary::after {
+      content: "+"; font-size: 1.2rem; color: var(--gold-dark); font-weight: 700;
+    }
+    details.policy-item[open] summary::after { content: "−"; }
+    .policy-content {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 0.86rem; color: var(--muted); line-height: 1.6;
+    }
+    .policy-content ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .policy-content strong { color: var(--ink); }
+    .policy-note {
+      margin-top: 12px; font-size: 0.82rem; color: var(--ink);
+      background: #fdf6e9; border-left: 3px solid var(--gold); padding: 8px 12px; border-radius: 6px;
+    }
+
     footer {
       text-align: center; color: var(--muted); font-size: 0.82rem;
       padding: 26px 16px; border-top: 2px solid var(--gold); margin-top: 36px;
@@ -147,7 +174,7 @@
     }
     footer strong { color: #f6e2b8; }
     html { scroll-behavior: smooth; }
-    #customizer, #catalog { scroll-margin-top: 70px; }
+    #customizer, #catalog, #policies { scroll-margin-top: 70px; }
     select, textarea, input { font-size: 16px !important; }
     input.field { width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--border); }
     :focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
@@ -220,13 +247,64 @@
         <button class="btn" type="button" onclick="sendWhatsApp()">Send WhatsApp Order</button>
       </div>
       <div id="previewText"></div>
+      <p class="policy-note">ஆர்டர் செய்வதற்கு முன் கீழே உள்ள <strong>Care &amp; Store Policies</strong> விதிகளை ஒருமுறை படித்துக்கொள்ளவும்.</p>
+    </section>
+
+    <section class="panel" id="policies">
+      <h2 style="font-size:1.25rem">Care Tips &amp; Store Policies</h2>
+      <div class="policy-list">
+        <details class="policy-item" open>
+          <summary>Anti-Tarnish Care Tips</summary>
+          <div class="policy-content">
+            <ul>
+              <li>வாசனைத் திரவியம் (Perfume), லோஷன் மற்றும் கடுமையான ரசாயனங்களிலிருந்து தள்ளி வைக்கவும்.</li>
+              <li>பயன்படுத்திய பிறகு மென்மையான, உலர்ந்த துணியால் துடைத்து, காற்றோட்டம் இல்லாத பையில்/டப்பாவில் தனித்தனியாக சேமிக்கவும்.</li>
+              <li>குளோரின் அல்லது உப்பு நீரில் நீந்தும்போது கழற்றி வைக்கவும்; ஈரப்பதமின்றி உலர்வாக வைத்தால் நீண்ட நாட்கள் பளபளப்பாக இருக்கும்.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="policy-item">
+          <summary>Cancellation &amp; Packing Charge Policy</summary>
+          <div class="policy-content">
+            <ul>
+              <li><strong>இலவச ரத்து (Free Cancellation):</strong> ஆர்டர் செய்த <strong>2–4 மணி நேரத்திற்குள்</strong> (பேக்கிங் தொடங்குவதற்கு முன்பு) WhatsApp-ல் தகவல் தந்தால் கட்டணம் ஏதுமின்றி மாற்றலாம் அல்லது ரத்து செய்யலாம்.</li>
+              <li><strong>பேக்கிங் கட்டணம் (After Packing):</strong> ஆர்டர் பேக் செய்யப்பட்ட பிறகு அல்லது <strong>24 மணி நேரத்திற்குப் பிறகு</strong> ரத்து செய்தால், <strong>₹30 Packing &amp; Handling Fee</strong> கழிக்கப்படும் (அல்லது அடுத்த ஆர்டரில் credit-ஆக சேர்க்கப்படும்).</li>
+              <li><strong>அனுப்பிய பிறகு (RTO):</strong> கூரியரில் அனுப்பப்பட்ட பிறகு ஆர்டர் ரத்து செய்யப்பட்டு திரும்ப வந்தால், இருவழி ஷிப்பிங் கட்டணம் பொருந்தும்.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="policy-item">
+          <summary>Returns, Exchanges &amp; Damaged Items</summary>
+          <div class="policy-content">
+            <ul>
+              <li><strong>No Return (Change of Mind):</strong> சுகாதாரம் மற்றும் தனிப்பட்ட பயன்பாட்டு நகைகள் என்பதால் பிடிக்கவில்லை/மனமாற்றம் காரணமாக Return அல்லது Exchange கிடையாது. மொபைல்/திரை வெளிச்சத்தால் நிறத்தில் சிறிய மாற்றம் இருக்கலாம்.</li>
+              <li><strong>Damaged / Wrong Item:</strong> பார்சல் பிரிக்கும்போது <strong>தொடர்ச்சியான Unboxing Video</strong> (cut/edit இல்லாமல்) எடுத்து, <strong>24–48 மணி நேரத்திற்குள்</strong> WhatsApp (<strong>+91 63806 30421</strong>)-ல் அனுப்பினால் சேதமடைந்த அல்லது மாறிய பொருளுக்கு Replacement அல்லது Refund பரிசீலிக்கப்படும்.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="policy-item">
+          <summary>Shipping, Address &amp; Duplicate Payment</summary>
+          <div class="policy-content">
+            <ul>
+              <li><strong>டெலிவரி கட்டணம் (500g வரை):</strong> Local / Theni பகுதி: ₹50 | Tamil Nadu: ₹90 | மற்ற மாநிலங்கள்: ₹110.</li>
+              <li><strong>தவறான முகவரி / PIN Code:</strong> வாடிக்கையாளர் தவறான முகவரி அல்லது PIN code கொடுத்தால், திரும்ப வரும் பார்சல்களுக்கு மறு-ஷிப்பிங் கட்டணத்தை வாடிக்கையாளரே ஏற்க வேண்டும்.</li>
+              <li><strong>கூரியர் தாமதம்:</strong> வானிலை, போக்குவரத்து போன்ற எதிர்பாராத காரணங்களால் கூரியர் டெலிவரியில் தாமதம் ஏற்படலாம்.</li>
+              <li><strong>Duplicate Payment Refund:</strong> தவறுதலாக இருமுறை பணம் செலுத்தப்பட்டால், Transaction ID / Screenshot சரிபார்க்கப்பட்டு 7–10 வேலை நாட்களில் திருப்பித் தரப்படும்.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
     </section>
   </main>
 
   <footer>
     <strong>JAVAZ JEWELS TRUST</strong> • Bodinayakanur, Tamil Nadu<br />
     WhatsApp: +91 63806 30421<br />
-    Instagram: <a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8">@javaz.jewels</a>
+    Instagram: <a href="https://www.instagram.com/javaz.jewels/" target="_blank" rel="noopener" style="color:#f6e2b8">@javaz.jewels</a><br />
+    <a href="#policies" style="color:#f6e2b8; text-decoration:none; display:inline-block; margin-top:8px;">Care Tips &amp; Store Policies</a>
   </footer>
 
   <script>
