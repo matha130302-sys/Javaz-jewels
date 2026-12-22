@@ -291,12 +291,15 @@
     .line button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
     .total { font-weight: 800; margin-top: 10px; }
     .empty { color: var(--muted); padding: 10px 0; }
+    #sortSelect { width: auto; }
     @media (max-width: 560px) {
       .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .card-body { padding: 9px; }
       .search-box, #sortSelect { max-width: none; width: 100%; }
     }
-    #sortSelect { width: auto; }
+    .pin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 10px auto 16px; padding: 10px 14px; max-width: 460px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; font-size: .85rem; color: var(--muted); }
+    .pin-bar input { width: 120px; padding: 7px 10px; border: 1px solid var(--gold); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 16px; text-align: center; }
+    .ship-note { font-size: .72rem; line-height: 1.35; color: var(--muted); margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -359,13 +362,17 @@
       <select id="sortSelect" aria-label="Sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
     </div>
 
+    <div class="pin-bar">
+      <label for="pinTop">📍 டெலிவரி கட்டணம் பார்க்க</label>
+      <input id="pinTop" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="PIN code" />
+    </div>
     <div class="grid" id="productGrid"></div>
 
     <section class="panel" id="customizer">
       <h2 style="font-size:1.25rem">Your order</h2>
       <div id="cartList" aria-live="polite"></div>
       <label for="custName">Name</label><input class="field" id="custName" autocomplete="name" />
-      <label for="custPin">PIN code</label><input class="field" id="custPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" oninput="renderCart()" />
+      <label for="custPin">PIN code</label><input class="field" id="custPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" oninput="setPin(this.value)" />
       <label for="custAddress">Delivery address</label><textarea id="custAddress" rows="3" autocomplete="street-address"></textarea>
 
       <label for="packagingSelect">Packaging Preference</label>
@@ -445,6 +452,7 @@
         <h3 class="modal-title" id="qvTitle"></h3>
         <div class="modal-meta">
           <span class="modal-price" id="qvPrice"></span>
+          <div class="ship-note" id="qvShip"></div>
           <span class="sku-subtle" id="qvSku" style="font-size:0.76rem"></span>
         </div>
         <div class="modal-spec">
@@ -492,44 +500,44 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby7JK5VdnLlev4ou2CqU-Rh_p6TVBSqZm7rZu7BRUiOSvqcUgL5V5NwsUHp_0mTt5zN/exec";
     let products = [
-      { sku: "JAV-NK-001", category: "Necklaces", name: "Gold Pink Stone Floral Necklace & Earring Set", price: 399, qty: 2, status: "In Stock", img: "images/JAV-NK-001.jpg" },
-      { sku: "JAV-NK-002", category: "Necklaces", name: "Gold Plated Snake Chain with Heart Pendant", price: 299, qty: 3, status: "In Stock", img: "images/JAV-NK-002.png" },
-      { sku: "JAV-NK-003", category: "Necklaces", name: "Gold Bow Charm Beaded Necklace", price: 280, qty: 2, status: "In Stock", img: "images/JAV-NK-003.jpg" },
-      { sku: "JAV-NK-004", category: "Necklaces", name: "Gold Starfish Pendant Necklace", price: 280, qty: 2, status: "In Stock", img: "images/JAV-NK-004.png" },
-      { sku: "JAV-NK-005", category: "Necklaces", name: "Gold Floral Snake Chain Necklace", price: 299, qty: 2, status: "In Stock", img: "images/JAV-NK-005.jpg" },
-      { sku: "JAV-NK-006", category: "Necklaces", name: "Gold Geometric Bar Drop Necklace", price: 330, qty: 2, status: "In Stock", img: "images/JAV-NK-006.jpg" },
-      { sku: "JAV-NK-007", category: "Necklaces", name: "Gold Open Heart Pendant Necklace", price: 270, qty: 2, status: "In Stock" },
-      { sku: "JAV-NK-008", category: "Necklaces", name: "Gold Butterfly Multi Charm Necklace", price: 330, qty: 2, status: "In Stock" },
-      { sku: "JAV-NK-009", category: "Necklaces", name: "Gold Floral Leaf Beaded Necklace (White Stone)", price: 350, qty: 1, status: "Low Stock" },
-      { sku: "JAV-NK-010", category: "Necklaces", name: "Gold Floral Leaf Beaded Necklace (Red Stone)", price: 350, qty: 0, status: "Out of Stock" },
-      { sku: "JAV-NK-011", category: "Necklaces", name: "Gold Single Floral Bud Pendant Snake Chain Necklace", price: 299, qty: 1, status: "Low Stock" },
-      { sku: "JAV-NK-012", category: "Necklaces", name: "Gold Pink Stone Floral Necklace", price: 290, qty: 2, status: "In Stock" },
-      { sku: "JAV-NK-013", category: "Necklaces", name: "Gold Infinity Pendant Necklace", price: 290, qty: 2, status: "In Stock" },
-      { sku: "JAV-NK-014", category: "Necklaces", name: "Gold Crystal Heart Necklace", price: 290, qty: 2, status: "In Stock" },
-      { sku: "JAV-NK-015", category: "Necklaces", name: "Gold Crystal Heart Necklace", price: 290, qty: 0, status: "Out of Stock" },
-      { sku: "JAV-NK-016", category: "Necklaces", name: "Crescent Moon and Star Pendant Necklace", price: 290, qty: 1, status: "Low Stock" },
-      { sku: "JAV-NK-017", category: "Necklaces", name: "Gold White Stone Floral Necklace", price: 290, qty: 1, status: "Low Stock" },
-      { sku: "JAV-NK-018", category: "Necklaces", name: "Gold Four-Leaf Clover Pendant Chain", price: 290, qty: 3, status: "In Stock" },
-      { sku: "JAV-NK-019", category: "Necklaces", name: "Gold Green Drop Satellite Chain", price: 360, qty: 1, status: "Low Stock" },
-      { sku: "JAV-NK-020", category: "Necklaces", name: "Plain Chain (Stainless Steel)", price: 230, qty: 12, status: "In Stock" },
-      { sku: "JAV-BRA-001", category: "Bracelets", name: "Gold Triple Butterfly Frosted Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
-      { sku: "JAV-BRA-002", category: "Bracelets", name: "Gold Black Clover Filigree Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
-      { sku: "JAV-BRA-003", category: "Bracelets", name: "Gold Pearl Drop Hinged Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
-      { sku: "JAV-BRA-004", category: "Bracelets", name: "Gold Black & CZ Stone Hinged Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
-      { sku: "JAV-BRA-005", category: "Bracelets", name: "Gold Screw Motif Bangle Bracelet", price: 299, qty: 1, status: "Low Stock" },
-      { sku: "JAV-BRA-006", category: "Bracelets", name: "Gold Floral Link Bangle Bracelet", price: 349, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-001", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-002", category: "C Bracelets", name: "Gold Multi-Star Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-003", category: "C Bracelets", name: "Gold Star Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-004", category: "C Bracelets", name: "Gold Coin Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-005", category: "C Bracelets", name: "Gold Multi-Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-006", category: "C Bracelets", name: "Gold Dangle Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-007", category: "C Bracelets", name: "Gold Star & Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-008", category: "C Bracelets", name: "Gold Heart & Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-009", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet (Design 2)", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-010", category: "C Bracelets", name: "Gold Four-Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-011", category: "C Bracelets", name: "Gold Open-Loop Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-012", category: "C Bracelets", name: "Gold Three-Charm Chain Bracelet", price: 280, qty: 1, status: "Low Stock" }
+      { sku: "JAV-NK-001", category: "Necklaces", name: "Gold Pink Stone Floral Necklace & Earring Set", price: 289, qty: 2, status: "In Stock", img: "images/JAV-NK-001.jpg" },
+      { sku: "JAV-NK-002", category: "Necklaces", name: "Gold Plated Snake Chain with Heart Pendant", price: 179, qty: 3, status: "In Stock", img: "images/JAV-NK-002.png" },
+      { sku: "JAV-NK-003", category: "Necklaces", name: "Gold Bow Charm Beaded Necklace", price: 149, qty: 2, status: "In Stock", img: "images/JAV-NK-003.jpg" },
+      { sku: "JAV-NK-004", category: "Necklaces", name: "Gold Starfish Pendant Necklace", price: 149, qty: 2, status: "In Stock", img: "images/JAV-NK-004.png" },
+      { sku: "JAV-NK-005", category: "Necklaces", name: "Gold Floral Snake Chain Necklace", price: 189, qty: 2, status: "In Stock", img: "images/JAV-NK-005.jpg" },
+      { sku: "JAV-NK-006", category: "Necklaces", name: "Gold Geometric Bar Drop Necklace", price: 219, qty: 2, status: "In Stock", img: "images/JAV-NK-006.jpg" },
+      { sku: "JAV-NK-007", category: "Necklaces", name: "Gold Open Heart Pendant Necklace", price: 139, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-008", category: "Necklaces", name: "Gold Butterfly Multi Charm Necklace", price: 219, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-009", category: "Necklaces", name: "Gold Floral Leaf Beaded Necklace (White Stone)", price: 279, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-010", category: "Necklaces", name: "Gold Floral Leaf Beaded Necklace (Red Stone)", price: 279, qty: 0, status: "Out of Stock" },
+      { sku: "JAV-NK-011", category: "Necklaces", name: "Gold Single Floral Bud Pendant Snake Chain Necklace", price: 179, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-012", category: "Necklaces", name: "Gold Pink Stone Floral Necklace", price: 179, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-013", category: "Necklaces", name: "Gold Infinity Pendant Necklace", price: 179, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-014", category: "Necklaces", name: "Gold Crystal Heart Necklace", price: 189, qty: 2, status: "In Stock" },
+      { sku: "JAV-NK-015", category: "Necklaces", name: "Gold Crystal Heart Necklace", price: 189, qty: 0, status: "Out of Stock" },
+      { sku: "JAV-NK-016", category: "Necklaces", name: "Crescent Moon and Star Pendant Necklace", price: 189, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-017", category: "Necklaces", name: "Gold White Stone Floral Necklace", price: 189, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-018", category: "Necklaces", name: "Gold Four-Leaf Clover Pendant Chain", price: 189, qty: 3, status: "In Stock" },
+      { sku: "JAV-NK-019", category: "Necklaces", name: "Gold Green Drop Satellite Chain", price: 309, qty: 1, status: "Low Stock" },
+      { sku: "JAV-NK-020", category: "Necklaces", name: "Plain Chain (Stainless Steel)", price: 99, qty: 12, status: "In Stock" },
+      { sku: "JAV-BRA-001", category: "Bracelets", name: "Gold Triple Butterfly Frosted Bangle Bracelet", price: 199, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-002", category: "Bracelets", name: "Gold Black Clover Filigree Bangle Bracelet", price: 199, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-003", category: "Bracelets", name: "Gold Pearl Drop Hinged Bangle Bracelet", price: 199, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-004", category: "Bracelets", name: "Gold Black & CZ Stone Hinged Bangle Bracelet", price: 199, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-005", category: "Bracelets", name: "Gold Screw Motif Bangle Bracelet", price: 209, qty: 1, status: "Low Stock" },
+      { sku: "JAV-BRA-006", category: "Bracelets", name: "Gold Floral Link Bangle Bracelet", price: 269, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-001", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-002", category: "C Bracelets", name: "Gold Multi-Star Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-003", category: "C Bracelets", name: "Gold Star Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-004", category: "C Bracelets", name: "Gold Coin Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-005", category: "C Bracelets", name: "Gold Multi-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-006", category: "C Bracelets", name: "Gold Dangle Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-007", category: "C Bracelets", name: "Gold Star & Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-008", category: "C Bracelets", name: "Gold Heart & Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-009", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet (Design 2)", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-010", category: "C Bracelets", name: "Gold Four-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-011", category: "C Bracelets", name: "Gold Open-Loop Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-012", category: "C Bracelets", name: "Gold Three-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" }
     ];
 
     let activeCategory = "All";
@@ -573,11 +581,29 @@
     // Delivery charge per order (up to 500 g).
     const SHIP_LOCAL = 50, SHIP_TN = 90, SHIP_OTHER = 110;
     function shipping() {
-      const pin = document.getElementById("custPin").value.trim();
+      const custPin = document.getElementById("custPin").value.trim();
+      const topPin = document.getElementById("pinTop").value.trim();
+      const pin = custPin || topPin;
       if (!/^[1-9][0-9]{5}$/.test(pin)) return null;
       if (/^625[56]/.test(pin)) return SHIP_LOCAL;
       return /^6[0-4]/.test(pin) ? SHIP_TN : SHIP_OTHER;
     }
+
+    function shipNote() {
+      const fee = shipping();
+      return `+ டெலிவரி ₹${fee === null ? `${SHIP_LOCAL}–${SHIP_OTHER}` : fee} (ஒரு ஆர்டருக்கு)`;
+    }
+
+    // Both PIN boxes (above products and in cart) stay in step.
+    function setPin(value) {
+      const pin = value.replace(/\D/g, "").slice(0, 6);
+      document.getElementById("pinTop").value = pin;
+      document.getElementById("custPin").value = pin;
+      renderCart();
+      renderGrid();
+      document.getElementById("qvShip").textContent = shipNote();
+    }
+    document.getElementById("pinTop").addEventListener("input", e => setPin(e.target.value));
 
     function renderCart() {
       let total = 0, count = 0, html = "";
@@ -591,7 +617,7 @@
           <button type="button" aria-label="Add one" onclick="changeQty('${sku}',1)" ${n >= p.qty ? "disabled" : ""}>+</button></div>`;
       });
       document.getElementById("cartList").innerHTML = count
-        ? html + `<div class="total">Items: ₹${total}<br/>${shipping() === null ? "Enter your PIN code to see the delivery charge" : "Delivery: ₹" + shipping() + "<br/>Total: ₹" + (total + shipping())}</div>`
+        ? html + `<div class="total">Items: ₹${total}<br/>${shipping() === null ? "Enter your PIN code to see the delivery charge" : "Delivery: ₹" + shipping() + "<br/>Total (டெலிவரி உட்பட): ₹" + (total + shipping())}</div>`
         : '<p class="empty">Your cart is empty. Tap “Add” on any product.</p>';
       document.getElementById("cartCount").textContent = count;
       try { localStorage.setItem("javazCart", JSON.stringify(cart)); } catch (e) {}
@@ -610,6 +636,7 @@
       document.getElementById("qvCat").textContent = p.category;
       document.getElementById("qvTitle").textContent = p.name;
       document.getElementById("qvPrice").textContent = "₹" + p.price;
+      document.getElementById("qvShip").textContent = shipNote();
       document.getElementById("qvSku").textContent = p.sku;
       document.getElementById("qvStockText").textContent = p.qty === 0 ? "Out of Stock" : p.qty === 1 ? "Only 1 left" : "In Stock (" + p.qty + " available)";
       document.getElementById("qvImgWrap").innerHTML = `<img src="${p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>`;
@@ -685,6 +712,7 @@
                 <div class="price-row">
                   <span class="price">₹${p.price}</span>
                 </div>
+                <div class="ship-note">${shipNote()}</div>
                 <button class="btn-outline" ${full ? "disabled" : ""} onclick="changeQty('${p.sku}',1)">
                   ${isOut ? "Out of Stock" : cart[p.sku] ? "In cart (" + cart[p.sku] + ")" : "Add"}
                 </button>
@@ -696,6 +724,9 @@
 
     function sendWhatsApp() {
       const val = id => document.getElementById(id).value.trim();
+      const cleanPin = (val("custPin") || document.getElementById("pinTop").value.trim());
+      document.getElementById("custPin").value = cleanPin;
+      document.getElementById("pinTop").value = cleanPin;
       const total = renderCart();
       const preview = document.getElementById("previewText");
       preview.style.display = "block";
@@ -703,10 +734,10 @@
       if (shipping() === null) { preview.textContent = "Enter a valid 6-digit PIN code."; return; }
       if (!val("custName") || !val("custAddress")) { preview.textContent = "Enter your name and delivery address."; return; }
       const items = Object.entries(cart).map(([sku, n]) => `${sku} - ${bySku(sku).name} × ${n} = ₹${n * bySku(sku).price}`).join("\n");
-      const msg = `Hello JAVAZ JEWELS TRUST, I want to order:\n${items}\nItems: ₹${total}\nDelivery: ₹${shipping()}\nTotal: ₹${total + shipping()}\nPackaging: ${val("packagingSelect")}\nName: ${val("custName")}\nAddress: ${val("custAddress")} - ${val("custPin")}\nNote: ${val("customNote") || "None"}`;
+      const msg = `Hello JAVAZ JEWELS TRUST, I want to order:\n${items}\nItems: ₹${total}\nDelivery: ₹${shipping()}\nTotal: ₹${total + shipping()}\nPackaging: ${val("packagingSelect")}\nName: ${val("custName")}\nAddress: ${val("custAddress")} - ${cleanPin}\nNote: ${val("customNote") || "None"}`;
       preview.textContent = msg;
       if (API_URL) fetch(API_URL, { method: "POST", mode: "no-cors", keepalive: true,
-        body: JSON.stringify({ cart, name: val("custName"), address: val("custAddress"), pin: val("custPin"), delivery: shipping() }) }).catch(() => {});
+        body: JSON.stringify({ cart, name: val("custName"), address: val("custAddress"), pin: cleanPin, delivery: shipping(), packaging: val("packagingSelect"), note: val("customNote") }) }).catch(() => {});
       window.open(`https://wa.me/916380630421?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
