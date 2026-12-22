@@ -282,7 +282,7 @@
     }
 
     html { scroll-behavior: smooth; }
-    #customizer, #catalog, #policies { scroll-margin-top: 70px; }
+    #customizer, #catalog, #reviews, #policies { scroll-margin-top: 70px; }
     select, textarea, input { font-size: 16px !important; }
     input.field { width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--border); }
     :focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
@@ -380,21 +380,30 @@
       <label for="custPin">PIN code</label><input class="field" id="custPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" oninput="setPin(this.value)" />
       <label for="custAddress">Delivery address</label><textarea id="custAddress" rows="3" autocomplete="street-address"></textarea>
 
-      <label for="packagingSelect">Packaging Preference</label>
-      <select id="packagingSelect">
-        <option value="Matte Black Kraft Tube">Matte Black Kraft Tube</option>
-        <option value="Minimal White Display Card + Arch Thank-You">Minimal White Display Card + Arch Thank-You</option>
-        <option value="Compact Transit Pack">Compact Transit Pack</option>
-      </select>
-
-      <label for="customNote">Custom Note (Quantity / Gift Note / Special Request)</label>
-      <textarea id="customNote" rows="3" placeholder="Example: gift wrap"></textarea>
-
       <div class="row">
         <button class="btn" type="button" onclick="sendWhatsApp()">Send WhatsApp Order</button>
       </div>
       <div id="previewText"></div>
       <p class="policy-note">Please read our <strong>Care Tips &amp; Store Policies</strong> below before placing your order.</p>
+    </section>
+
+    <section class="panel" id="reviews" hidden>
+      <h2 style="font-size:1.25rem">Rate your order</h2>
+      <p style="font-size:.86rem;margin-top:6px">Received your jewellery? Choose the product and rate it.</p>
+      <div id="reviewList"></div>
+      <label for="revProduct">Product you bought</label><select id="revProduct"></select>
+      <label for="revName">Name</label><input class="field" id="revName" autocomplete="name" />
+      <label for="revStars">Rating</label>
+      <select id="revStars">
+        <option value="5">★★★★★ Excellent</option>
+        <option value="4">★★★★☆ Good</option>
+        <option value="3">★★★☆☆ Okay</option>
+        <option value="2">★★☆☆☆ Poor</option>
+        <option value="1">★☆☆☆☆ Bad</option>
+      </select>
+      <label for="revText">Comment (optional)</label><textarea id="revText" rows="3" placeholder="How was the product and delivery?"></textarea>
+      <div class="row"><button class="btn" type="button" onclick="sendReview()">Send review on WhatsApp</button></div>
+      <p id="revMsg" role="status" style="font-size:.84rem;margin-top:8px"></p>
     </section>
 
     <section class="panel" id="policies">
@@ -458,6 +467,7 @@
         <div class="modal-meta">
           <span class="modal-price" id="qvPrice"></span>
           <div class="ship-note" id="qvShip"></div>
+          <div id="qvReviews" style="font-size:.8rem;white-space:pre-line;margin-bottom:8px"></div>
           <span class="sku-subtle" id="qvSku" style="font-size:0.76rem"></span>
         </div>
         <div class="modal-spec">
@@ -636,6 +646,7 @@
     }
 
     function openQuickView(sku) {
+      showReviews(sku);
       const p = bySku(sku);
       if (!p) return;
       document.getElementById("qvCat").textContent = p.category;
@@ -746,6 +757,35 @@
       });
     }
 
+    // Add real customer reviews here, e.g. { sku: "product code", name: "Priya", stars: 5, text: "Nice quality" },
+    const REVIEWS = [];
+    const starText = n => "★".repeat(n) + "☆".repeat(5 - n);
+    // Review form opens only from the link sent after payment: ?review=CODE (or CODE1,CODE2)
+    const bought = (new URLSearchParams(location.search).get("review") || "").split(",");
+    const boughtItems = products.filter(p => bought.includes(p.sku));
+    boughtItems.forEach(p => document.getElementById("revProduct").add(new Option(`${p.name} (${p.sku})`, p.sku)));
+    if (boughtItems.length) {
+      document.getElementById("reviews").hidden = false;
+      setTimeout(() => document.getElementById("reviews").scrollIntoView(), 300);
+    }
+    function showReviews(sku) {
+      const box = document.getElementById("qvReviews");
+      const list = REVIEWS.filter(r => r.sku === sku);
+      const avg = list.reduce((t, r) => t + r.stars, 0) / list.length;
+      box.textContent = list.length
+        ? `★ ${avg.toFixed(1)} / 5 (${list.length} review${list.length > 1 ? "s" : ""})\n` + list.map(r => `${starText(r.stars)} ${r.name}${r.text ? ": " + r.text : ""}`).join("\n")
+        : "";
+    }
+    function sendReview() {
+      const val = id => document.getElementById(id).value.trim();
+      const out = document.getElementById("revMsg");
+      if (!val("revName")) { out.textContent = "Enter your name."; return; }
+      out.textContent = "Press send in WhatsApp to share your review.";
+      const sel = document.getElementById("revProduct");
+      const msg = `JAVAZ JEWELS review\nProduct: ${sel.options[sel.selectedIndex].text}\nRating: ${val("revStars")}/5\nName: ${val("revName")}\nComment: ${val("revText") || "None"}`;
+      window.open(`https://wa.me/916380630421?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
     function sendWhatsApp() {
       const val = id => document.getElementById(id).value.trim();
       const cleanPin = (val("custPin") || document.getElementById("pinTop").value.trim());
@@ -758,10 +798,10 @@
       if (shipping() === null) { preview.textContent = "Enter a valid 6-digit PIN code."; return; }
       if (!val("custName") || !val("custAddress")) { preview.textContent = "Enter your name and delivery address."; return; }
       const items = Object.entries(cart).map(([sku, n]) => `${sku} - ${bySku(sku).name} × ${n} = ₹${n * bySku(sku).price}`).join("\n");
-      const msg = `Hello JAVAZ JEWELS TRUST, I want to order:\n${items}\nItems: ₹${total}\nDelivery: ₹${shipping()}\nTotal: ₹${total + shipping()}\nPackaging: ${val("packagingSelect")}\nName: ${val("custName")}\nAddress: ${val("custAddress")} - ${cleanPin}\nNote: ${val("customNote") || "None"}`;
+      const msg = `Hello JAVAZ JEWELS TRUST, I want to order:\n${items}\nItems: ₹${total}\nDelivery: ₹${shipping()}\nTotal: ₹${total + shipping()}\nName: ${val("custName")}\nAddress: ${val("custAddress")} - ${cleanPin}`;
       preview.textContent = msg;
       if (API_URL) fetch(API_URL, { method: "POST", mode: "no-cors", keepalive: true,
-        body: JSON.stringify({ cart, name: val("custName"), address: val("custAddress"), pin: cleanPin, delivery: shipping(), packaging: val("packagingSelect"), note: val("customNote") }) }).catch(() => {});
+        body: JSON.stringify({ cart, name: val("custName"), address: val("custAddress"), pin: cleanPin, delivery: shipping() }) }).catch(() => {});
       window.open(`https://wa.me/916380630421?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
