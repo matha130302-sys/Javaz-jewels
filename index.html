@@ -37,6 +37,7 @@
       padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
     }
     .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
     .menu-btn {
       background: transparent; border: none; font-size: 1.5rem; color: var(--ink);
       cursor: pointer; padding: 2px 6px; line-height: 1; border-radius: 6px;
@@ -44,6 +45,24 @@
     .brand-logo-container { display: flex; align-items: center; gap: 8px; text-decoration: none; }
     .brand-logo { height: 38px; width: auto; object-fit: contain; border-radius: 6px; }
     .brand-text { color: var(--ink); font-weight: 800; letter-spacing: 1.4px; font-size: 0.94rem; }
+
+    /* Header Wishlist Button */
+    .wish-header-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .wish-header-btn i { color: #d6455d; font-size: 0.95rem; }
+    .wish-header-btn.active { border-color: #d6455d; background: #fff4f6; }
 
     /* Slide-out Drawer Menu */
     .drawer-overlay {
@@ -167,6 +186,11 @@
       justify-content: center;
       overflow: hidden;
     }
+    .cat-circle-ring.wish-ring {
+      background: #fff4f6;
+      color: #d6455d;
+      font-size: 1.55rem;
+    }
     .cat-circle-item:hover .cat-circle-ring {
       border-color: var(--gold);
       transform: translateY(-2px);
@@ -174,6 +198,10 @@
     .cat-circle-item.active .cat-circle-ring {
       border-color: var(--gold-dark);
       box-shadow: 0 0 0 2px rgba(198, 156, 83, 0.35);
+    }
+    .cat-circle-item[data-cat="Saved"].active .cat-circle-ring {
+      border-color: #d6455d;
+      box-shadow: 0 0 0 2px rgba(214, 69, 93, 0.25);
     }
     .cat-circle-ring img {
       width: 100%;
@@ -192,6 +220,9 @@
     .cat-circle-item.active .cat-circle-label {
       color: var(--gold-dark);
       font-weight: 800;
+    }
+    .cat-circle-item[data-cat="Saved"].active .cat-circle-label {
+      color: #d6455d;
     }
 
     .controls {
@@ -231,6 +262,29 @@
     }
     .badge.low-stock { background: #fff4e0; color: #9c6200; border: 1px solid #f0d096; }
     .badge.out-of-stock { background: #f3eff0; color: #6e5d64; border: 1px solid #dcd3d6; }
+
+    /* Wishlist Heart Button on Product Card */
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 220, 207, 0.9);
+      background: rgba(255, 255, 255, 0.92);
+      color: #6e5d64;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .wish-btn:active { transform: scale(0.9); }
+    .wish-btn.liked { color: #d6455d; border-color: #f4c2ca; background: #fff4f6; }
 
     .card-body { padding: 11px; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; }
     .card-title-btn {
@@ -296,6 +350,27 @@
       background: var(--surface); border-radius: 10px; padding: 10px 12px;
       font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5;
     }
+    .modal-action-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .qv-wish-btn {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: #6e5d64;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .qv-wish-btn.liked { color: #d6455d; border-color: #d6455d; background: #fff4f6; }
+
     .related-section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
     .related-title { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
     .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -380,7 +455,7 @@
     .line span:first-child { flex: 1; }
     .line button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
     .total { font-weight: 800; margin-top: 10px; }
-    .empty { color: var(--muted); padding: 10px 0; }
+    .empty { color: var(--muted); padding: 10px 0; grid-column: 1 / -1; text-align: center; }
     .cat-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); }
     .cat-head h2 { font-size: 1.1rem; color: var(--ink); }
     .cat-head small { font-weight: 600; color: var(--muted); font-size: .8rem; }
@@ -390,6 +465,7 @@
       .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .card-body { padding: 9px; }
       .search-box, #sortSelect { max-width: none; width: 100%; }
+      .brand-text { font-size: 0.85rem; letter-spacing: 1px; }
     }
     .pin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 10px auto 16px; padding: 10px 14px; max-width: 460px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; font-size: .85rem; color: var(--muted); }
     .pin-bar input { width: 120px; padding: 7px 10px; border: 1px solid var(--gold); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 16px; text-align: center; }
@@ -408,7 +484,12 @@
         <span class="brand-text">JAVAZ JEWELS</span>
       </a>
     </div>
-    <a class="btn" href="#customizer">Cart (<span id="cartCount">0</span>)</a>
+    <div class="header-actions">
+      <button class="wish-header-btn" id="wishHeaderBtn" type="button" aria-label="Saved items" onclick="selectFromMenu('Saved')">
+        <i class="fa-solid fa-heart"></i><span id="wishCount">0</span>
+      </button>
+      <a class="btn" href="#customizer">Cart (<span id="cartCount">0</span>)</a>
+    </div>
   </header>
 
   <!-- Slide-out Menu Drawer -->
@@ -424,6 +505,7 @@
     <button type="button" class="drawer-link" onclick="selectFromMenu('Necklaces')">Necklaces</button>
     <button type="button" class="drawer-link" onclick="selectFromMenu('Bracelets')">Bracelets</button>
     <button type="button" class="drawer-link" onclick="selectFromMenu('C Bracelets')">C Bracelets</button>
+    <button type="button" class="drawer-link" onclick="selectFromMenu('Saved')">Saved / Liked Items</button>
     <div class="drawer-divider"></div>
     <div class="drawer-section-label">Help &amp; Info</div>
     <a href="#customizer" onclick="toggleDrawer(false)">Your Cart / Order</a>
@@ -440,7 +522,7 @@
     <a href="#catalog" class="hero-banner-link" aria-label="View Collection">
       <img
         class="hero-banner-img"
-        src="banner.jpg"
+        src="banner.png"
         alt="JAVAZ JEWELS — Anti-Tarnish Jewelry Collection"
         onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';"
       />
@@ -484,6 +566,12 @@
           <img src="images/JAV-CB-001.webp" data-sku="JAV-CB-001" alt="C Bracelets" onerror="imgFail(this)" />
         </span>
         <span class="cat-circle-label">C Bracelets</span>
+      </button>
+      <button type="button" class="cat-circle-item tab" data-cat="Saved" role="tab" aria-selected="false">
+        <span class="cat-circle-ring wish-ring">
+          <i class="fa-solid fa-heart"></i>
+        </span>
+        <span class="cat-circle-label" id="savedTabLabel">Saved (0)</span>
       </button>
     </div>
 
@@ -599,7 +687,12 @@
           <strong>Material:</strong> Anti-Tarnish<br />
           <strong>Stock:</strong> <span id="qvStockText"></span>
         </div>
-        <button class="btn" id="qvAddBtn" type="button" style="width:100%; padding:11px; font-size:0.94rem;">Add to Cart</button>
+        <div class="modal-action-row">
+          <button class="qv-wish-btn" id="qvWishBtn" type="button" aria-label="Save to wishlist">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+          <button class="btn" id="qvAddBtn" type="button" style="flex:1; padding:11px; font-size:0.94rem;">Add to Cart</button>
+        </div>
 
         <div class="related-section" id="qvRelatedWrap">
           <div class="related-title">You may also like</div>
@@ -617,6 +710,7 @@
         <a href="#catalog" onclick="selectFromMenu('Necklaces')">Necklaces</a>
         <a href="#catalog" onclick="selectFromMenu('Bracelets')">Bracelets</a>
         <a href="#catalog" onclick="selectFromMenu('C Bracelets')">C Bracelets</a>
+        <a href="#catalog" onclick="selectFromMenu('Saved')">Saved Items</a>
       </div>
       <div class="footer-col">
         <h4>Policies &amp; Care</h4>
@@ -684,6 +778,40 @@
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
 
+    // Wishlist / Liked Items (stored in browser localStorage)
+    let wishlist = [];
+    try { wishlist = JSON.parse(localStorage.getItem("javazWishlist")) || []; } catch (e) {}
+    const isLiked = sku => wishlist.includes(sku);
+
+    function updateWishCounts() {
+      const count = wishlist.length;
+      const wc = document.getElementById("wishCount");
+      if (wc) wc.textContent = count;
+      const st = document.getElementById("savedTabLabel");
+      if (st) st.textContent = `Saved (${count})`;
+      const whb = document.getElementById("wishHeaderBtn");
+      if (whb) whb.classList.toggle("active", activeCategory === "Saved");
+    }
+
+    function toggleWish(sku, event) {
+      if (event) event.stopPropagation();
+      if (isLiked(sku)) {
+        wishlist = wishlist.filter(id => id !== sku);
+      } else {
+        wishlist.push(sku);
+      }
+      try { localStorage.setItem("javazWishlist", JSON.stringify(wishlist)); } catch (e) {}
+      updateWishCounts();
+      renderGrid();
+      // Sync Quick View heart button if open for the same SKU
+      const qvBtn = document.getElementById("qvWishBtn");
+      if (qvBtn && qvBtn.dataset.sku === sku) {
+        const liked = isLiked(sku);
+        qvBtn.classList.toggle("liked", liked);
+        qvBtn.innerHTML = `<i class="${liked ? "fa-solid" : "fa-regular"} fa-heart"></i>`;
+      }
+    }
+
     function toggleDrawer(open) {
       document.getElementById("drawerOverlay").classList.toggle("open", open);
       document.getElementById("sideDrawer").classList.toggle("open", open);
@@ -696,6 +824,7 @@
         t.classList.toggle("active", isMatch);
         t.setAttribute("aria-selected", isMatch ? "true" : "false");
       });
+      updateWishCounts();
     }
 
     function selectFromMenu(cat) {
@@ -790,6 +919,13 @@
       document.getElementById("qvStockText").textContent = p.qty === 0 ? "Out of Stock" : p.qty === 1 ? "Only 1 left" : "In Stock (" + p.qty + " available)";
       document.getElementById("qvImgWrap").innerHTML = `<img src="${p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" decoding="async" style="${p.img && p.img.endsWith(".webp") ? "background:url(thumbs/" + p.sku + ".webp) center/cover" : ""}" onerror="this.style.background='';imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>`;
 
+      const qvWishBtn = document.getElementById("qvWishBtn");
+      qvWishBtn.dataset.sku = p.sku;
+      const liked = isLiked(p.sku);
+      qvWishBtn.classList.toggle("liked", liked);
+      qvWishBtn.innerHTML = `<i class="${liked ? "fa-solid" : "fa-regular"} fa-heart"></i>`;
+      qvWishBtn.onclick = () => toggleWish(p.sku);
+
       const addBtn = document.getElementById("qvAddBtn");
       const full = (cart[p.sku] || 0) >= p.qty;
       addBtn.disabled = full;
@@ -832,12 +968,21 @@
       grid.innerHTML = "";
       const filtered = products
         .map((p, idx) => ({ ...p, idx }))
-        .filter(p => (activeCategory === "All" || p.category === activeCategory))
+        .filter(p => {
+          if (activeCategory === "All") return true;
+          if (activeCategory === "Saved") return isLiked(p.sku);
+          return p.category === activeCategory;
+        })
         .filter(p => p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
 
       const sort = document.getElementById("sortSelect").value;
       if (sort) filtered.sort((a, b) => sort === "low" ? a.price - b.price : b.price - a.price);
-      if (!filtered.length) grid.innerHTML = '<p class="empty">No products found. Try another name or SKU.</p>';
+      if (!filtered.length) {
+        grid.innerHTML = activeCategory === "Saved"
+          ? '<p class="empty">No saved items yet. Tap the ♥ heart icon on any product to save it here.</p>'
+          : '<p class="empty">No products found. Try another name or SKU.</p>';
+        return;
+      }
 
       // "All" view: group by category, show 4 each (sold-out last)
       const grouped = activeCategory === "All" && !q && !sort;
@@ -862,12 +1007,14 @@
           </div>`;
         const isOut = p.qty === 0;
         const full = (cart[p.sku] || 0) >= p.qty;
+        const liked = isLiked(p.sku);
         const badgeHtml = isOut
           ? `<span class="badge out-of-stock card-badge-float">Sold Out</span>`
           : p.qty === 1
             ? `<span class="badge low-stock card-badge-float">Only 1 left</span>`
             : "";
-        const imgTag = `<img src="${p.img && p.img.endsWith(".webp") ? "thumbs/" + p.sku + ".webp" : p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" ${n < 4 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>${badgeHtml}`;
+        const heartHtml = `<button type="button" class="wish-btn ${liked ? "liked" : ""}" aria-label="${liked ? "Remove from saved" : "Save item"}" onclick="toggleWish('${p.sku}', event)"><i class="${liked ? "fa-solid" : "fa-regular"} fa-heart"></i></button>`;
+        const imgTag = `${heartHtml}<img src="${p.img && p.img.endsWith(".webp") ? "thumbs/" + p.sku + ".webp" : p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" ${n < 4 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>${badgeHtml}`;
 
         cards += `
           <div class="card">
@@ -957,9 +1104,11 @@
       if (allLabel) allLabel.textContent = `All (${products.length})`;
       const btnLight = document.querySelector(".btn-light");
       if (btnLight) btnLight.textContent = `View Collection (${products.length})`;
+      updateWishCounts();
       renderCart();
       renderGrid();
     }
+    updateWishCounts();
     renderCart();
     renderGrid();
     if (API_URL) fetch(API_URL).then(r => r.json()).then(list => {
