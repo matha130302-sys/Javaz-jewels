@@ -513,7 +513,7 @@
   </footer>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycby7JK5VdnLlev4ou2CqU-Rh_p6TVBSqZm7rZu7BRUiOSvqcUgL5V5NwsUHp_0mTt5zN/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycby_Qy5orQowpQZaxSt7ffNJsUHQBuCJW2ffmJdKJPS_VpLPCLw3uaU6nWwAnZRht_wD2Q/exec";
     let products = [
       { sku: "JAV-NK-001", category: "Necklaces", name: "Gold Pink Stone Floral Necklace & Earring Set", price: 289, qty: 2, status: "In Stock", img: "images/JAV-NK-001.webp" },
       { sku: "JAV-NK-002", category: "Necklaces", name: "Gold Plated Snake Chain with Heart Pendant", price: 179, qty: 3, status: "In Stock", img: "images/JAV-NK-002.webp" },
@@ -834,11 +834,17 @@
       const stockMap = {};
       list.forEach(item => { if (item && item.sku) stockMap[item.sku] = item; });
       products.forEach(p => {
-        if (stockMap[p.sku] !== undefined && typeof stockMap[p.sku].qty === "number") {
-          p.qty = stockMap[p.sku].qty;
-        }
+        const hit = stockMap[p.sku];
+        if (!hit) return;
+        if (typeof hit.qty === "number") p.qty = hit.qty;
+        if (typeof hit.price === "number" && hit.price > 0) p.price = hit.price;
       });
       cart = Object.assign(JSON.parse(savedCart), cart);
+      Object.keys(cart).forEach(sku => {
+        const p = bySku(sku);
+        if (!p || p.qty < 1) delete cart[sku];
+        else cart[sku] = Math.min(cart[sku], p.qty);
+      });
       refresh();
     }).catch(() => {});
   </script>
