@@ -541,18 +541,18 @@
       { sku: "JAV-BRA-004", category: "Bracelets", name: "Gold Black & CZ Stone Hinged Bangle Bracelet", price: 199, qty: 1, status: "Low Stock", img: "images/JAV-BRA-004.webp" },
       { sku: "JAV-BRA-005", category: "Bracelets", name: "Gold Screw Motif Bangle Bracelet", price: 209, qty: 1, status: "Low Stock", img: "images/JAV-BRA-005.webp" },
       { sku: "JAV-BRA-006", category: "Bracelets", name: "Gold Floral Link Bangle Bracelet", price: 269, qty: 1, status: "Low Stock", img: "images/JAV-BRA-006.webp" },
-      { sku: "JAV-CB-001", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-002", category: "C Bracelets", name: "Gold Multi-Star Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-003", category: "C Bracelets", name: "Gold Star Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-004", category: "C Bracelets", name: "Gold Coin Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-005", category: "C Bracelets", name: "Gold Multi-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-006", category: "C Bracelets", name: "Gold Dangle Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-007", category: "C Bracelets", name: "Gold Star & Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-008", category: "C Bracelets", name: "Gold Heart & Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-009", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet (Design 2)", price: 169, qty: 1, status: "Low Stock" },
+      { sku: "JAV-CB-001", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-001.webp" },
+      { sku: "JAV-CB-002", category: "C Bracelets", name: "Gold Multi-Star Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-002.webp" },
+      { sku: "JAV-CB-003", category: "C Bracelets", name: "Gold Star Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-003.webp" },
+      { sku: "JAV-CB-004", category: "C Bracelets", name: "Gold Coin Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-004.webp" },
+      { sku: "JAV-CB-005", category: "C Bracelets", name: "Gold Multi-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-005.webp" },
+      { sku: "JAV-CB-006", category: "C Bracelets", name: "Gold Dangle Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-006.webp" },
+      { sku: "JAV-CB-007", category: "C Bracelets", name: "Gold Star & Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-007.webp" },
+      { sku: "JAV-CB-008", category: "C Bracelets", name: "Gold Heart & Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-008.webp" },
+      { sku: "JAV-CB-009", category: "C Bracelets", name: "Gold Five-Charm Chain Bracelet (Design 2)", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-009.webp" },
       { sku: "JAV-CB-010", category: "C Bracelets", name: "Gold Four-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-011", category: "C Bracelets", name: "Gold Open-Loop Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" },
-      { sku: "JAV-CB-012", category: "C Bracelets", name: "Gold Three-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock" }
+      { sku: "JAV-CB-011", category: "C Bracelets", name: "Gold Open-Loop Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-011.webp" },
+      { sku: "JAV-CB-012", category: "C Bracelets", name: "Gold Three-Charm Chain Bracelet", price: 169, qty: 1, status: "Low Stock", img: "images/JAV-CB-012.webp" }
     ];
 
     let activeCategory = "All";
@@ -655,7 +655,7 @@
       document.getElementById("qvShip").textContent = shipNote();
       document.getElementById("qvSku").textContent = p.sku;
       document.getElementById("qvStockText").textContent = p.qty === 0 ? "Out of Stock" : p.qty === 1 ? "Only 1 left" : "In Stock (" + p.qty + " available)";
-      document.getElementById("qvImgWrap").innerHTML = `<img src="${p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>`;
+      document.getElementById("qvImgWrap").innerHTML = `<img src="${p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" decoding="async" style="${p.img && p.img.endsWith(".webp") ? "background:url(thumbs/" + p.sku + ".webp) center/cover" : ""}" onerror="this.style.background='';imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>`;
 
       const addBtn = document.getElementById("qvAddBtn");
       const full = (cart[p.sku] || 0) >= p.qty;
@@ -676,7 +676,7 @@
         relWrap.style.display = "block";
         relGrid.innerHTML = related.map(r => `
           <button type="button" class="related-card" onclick="openQuickView('${r.sku}')">
-            <img src="${r.img || "images/" + r.sku + ".jpg"}" data-sku="${r.sku}" alt="${r.name}" onerror="imgFail(this)" />
+            <img loading="lazy" src="${r.img && r.img.endsWith(".webp") ? "thumbs/" + r.sku + ".webp" : r.img || "images/" + r.sku + ".jpg"}" data-sku="${r.sku}" alt="${r.name}" onerror="imgFail(this)" />
             <div class="related-card-info">
               <div class="related-card-name">${r.name}</div>
               <div class="related-card-price">₹${r.price}</div>
@@ -720,8 +720,9 @@
         });
       }
 
-      list.forEach(p => {
-        if (p.heading) grid.innerHTML += `
+      let cards = "";
+      list.forEach((p, n) => {
+        if (p.heading) cards += `
           <div class="cat-head">
             <h2>${p.heading} <small>(${p.count})</small></h2>
             <button type="button" onclick="selectFromMenu('${p.heading}')">View all →</button>
@@ -733,9 +734,9 @@
           : p.qty === 1
             ? `<span class="badge low-stock card-badge-float">Only 1 left</span>`
             : "";
-        const imgTag = `<img src="${p.img && p.img.endsWith(".webp") ? "thumbs/" + p.sku + ".webp" : p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" loading="lazy" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>${badgeHtml}`;
+        const imgTag = `<img src="${p.img && p.img.endsWith(".webp") ? "thumbs/" + p.sku + ".webp" : p.img || "images/" + p.sku + ".jpg"}" data-sku="${p.sku}" alt="${p.name}" ${n < 4 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="imgFail(this)" /><div class="img-placeholder" style="display:none">${p.sku}<br/>Photo coming soon</div>${badgeHtml}`;
 
-        grid.innerHTML += `
+        cards += `
           <div class="card">
             <div class="img-wrap" onclick="openQuickView('${p.sku}')">${imgTag}</div>
             <div class="card-body">
@@ -755,6 +756,7 @@
             </div>
           </div>`;
       });
+      if (cards) grid.innerHTML = cards;
     }
 
     // Add real customer reviews here, e.g. { sku: "product code", name: "Priya", stars: 5, text: "Nice quality" },
