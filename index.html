@@ -1113,14 +1113,27 @@
     renderCart();
     renderGrid();
     if (API_URL) fetch(API_URL).then(r => r.json()).then(list => {
-      if (!list.length) return;
-      const stockMap = {};
-      list.forEach(item => { if (item && item.sku) stockMap[item.sku] = item; });
-      products.forEach(p => {
-        const hit = stockMap[p.sku];
-        if (!hit) return;
-        if (typeof hit.qty === "number") p.qty = hit.qty;
-        if (typeof hit.price === "number" && hit.price > 0) p.price = hit.price;
+      if (!Array.isArray(list) || !list.length) return;
+      list.forEach(item => {
+        if (!item || !item.sku) return;
+        const existing = bySku(item.sku);
+        if (existing) {
+          if (typeof item.qty === "number") existing.qty = item.qty;
+          if (typeof item.price === "number" && item.price > 0) existing.price = item.price;
+          if (item.category) existing.category = item.category;
+          if (item.name) existing.name = item.name;
+        } else {
+          // Automatically add new SKUs from Google Sheet to the website
+          products.push({
+            sku: item.sku,
+            category: item.category || "Necklaces",
+            name: item.name || item.sku,
+            price: Number(item.price) || 0,
+            qty: Number(item.qty) || 0,
+            status: (Number(item.qty) || 0) === 0 ? "Out of Stock" : (Number(item.qty) || 0) === 1 ? "Low Stock" : "In Stock",
+            img: "images/" + item.sku + ".webp"
+          });
+        }
       });
       cart = Object.assign(JSON.parse(savedCart), cart);
       Object.keys(cart).forEach(sku => {
