@@ -202,15 +202,59 @@
   </div>
 
   <script>
+    function buildImgCandidates(sku, preferredImg) {
+      const cleanSku = String(sku || '').trim();
+      const exts = ['.webp', '.jpg', '.jpeg', '.png'];
+      const dirs = ['images/', 'thumbs/', ''];
+      const list = [];
+      if (preferredImg) list.push(preferredImg);
+      dirs.forEach(dir => {
+        exts.forEach(ext => {
+          const candidate = `${dir}${cleanSku}${ext}`;
+          if (!list.includes(candidate)) list.push(candidate);
+        });
+      });
+      return list;
+    }
+
+    function applySmartImageFallback(imgEl, sku, preferredImg) {
+      const candidates = buildImgCandidates(sku, preferredImg);
+      let idx = 0;
+      imgEl.dataset.imgIdx = '0';
+      imgEl.onerror = function () {
+        idx += 1;
+        if (idx < candidates.length) {
+          this.dataset.imgIdx = String(idx);
+          this.src = candidates[idx];
+        } else {
+          this.onerror = null;
+          this.src = 'logo.png';
+        }
+      };
+      imgEl.src = candidates[0] || 'logo.png';
+    }
+
     const NECKLACE_CATALOG = [
       { sku: "JAV-NK-001", name: "Gold Pink Stone Floral Necklace & Earring Set", lengths: [], img: "images/JAV-NK-001.webp" },
       { sku: "JAV-NK-002", name: "Gold Plated Snake Chain with Heart Pendant", lengths: [], img: "images/JAV-NK-002.webp" },
       { sku: "JAV-NK-003", name: "Gold Bow Charm Beaded Necklace", lengths: [], img: "images/JAV-NK-003.webp" },
       { sku: "JAV-NK-004", name: "Gold Starfish Pendant Necklace", lengths: [], img: "images/JAV-NK-004.webp" },
       { sku: "JAV-NK-005", name: "Gold Floral Snake Chain Necklace", lengths: [], img: "images/JAV-NK-005.webp" },
+      { sku: "JAV-NK-006", name: "Gold Geometric Bar Drop Necklace", lengths: [], img: "images/JAV-NK-006.webp" },
+      { sku: "JAV-NK-007", name: "Gold Open Heart Pendant Necklace", lengths: [], img: "images/JAV-NK-007.webp" },
       { sku: "JAV-NK-008", name: "Gold Butterfly Multi Charm Necklace", lengths: [], img: "images/JAV-NK-008.webp" },
+      { sku: "JAV-NK-009", name: "Gold Floral Leaf Beaded Necklace (White Stone)", lengths: [], img: "images/JAV-NK-009.webp" },
+      { sku: "JAV-NK-010", name: "Gold Floral Leaf Beaded Necklace (Red Stone)", lengths: [], img: "images/JAV-NK-010.webp" },
+      { sku: "JAV-NK-011", name: "Gold Single Floral Bud Pendant Snake Chain Necklace", lengths: [], img: "images/JAV-NK-011.webp" },
       { sku: "JAV-NK-012", name: "Gold Pink Stone Floral Necklace", lengths: [], img: "images/JAV-NK-012.webp" },
-      { sku: "JAV-NK-018", name: "Gold Four-Leaf Clover Pendant Chain", lengths: [], img: "images/JAV-NK-018.webp" }
+      { sku: "JAV-NK-013", name: "Gold Infinity Pendant Necklace", lengths: [], img: "images/JAV-NK-013.webp" },
+      { sku: "JAV-NK-014", name: "Gold Crystal Heart Necklace", lengths: [], img: "images/JAV-NK-014.webp" },
+      { sku: "JAV-NK-015", name: "Gold Crystal Heart Necklace", lengths: [], img: "images/JAV-NK-015.webp" },
+      { sku: "JAV-NK-016", name: "Crescent Moon and Star Pendant Necklace", lengths: [], img: "images/JAV-NK-016.webp" },
+      { sku: "JAV-NK-017", name: "Gold White Stone Floral Necklace", lengths: [], img: "images/JAV-NK-017.webp" },
+      { sku: "JAV-NK-018", name: "Gold Four-Leaf Clover Pendant Chain", lengths: [], img: "images/JAV-NK-018.webp" },
+      { sku: "JAV-NK-019", name: "Gold Green Drop Satellite Chain", lengths: [], img: "images/JAV-NK-019.webp" },
+      { sku: "JAV-NK-020", name: "Plain Chain", lengths: [], img: "images/JAV-NK-020.webp" }
     ];
 
     const LENGTH_DATA = {
@@ -254,7 +298,9 @@
         btn.type = 'button';
         const active = currentPool[currentIndex] && currentPool[currentIndex].sku === item.sku;
         btn.className = 'mini' + (active ? ' active' : '');
-        btn.innerHTML = `<img src="${item.img}" alt="${item.name}" onerror="this.src='logo.png';" /><div class="mini-name">${item.name}</div><div class="mini-sku">${item.sku}</div>`;
+        btn.innerHTML = `<img alt="${item.name}" /><div class="mini-name">${item.name}</div><div class="mini-sku">${item.sku}</div>`;
+        const miniImg = btn.querySelector('img');
+        applySmartImageFallback(miniImg, item.sku, item.img);
         btn.addEventListener('click', () => {
           const idx = currentPool.findIndex(p => p.sku === item.sku);
           if (idx >= 0) currentIndex = idx;
@@ -267,8 +313,8 @@
 
     function renderFeatured() {
       const item = currentPool[currentIndex] || NECKLACE_CATALOG[0];
-      featuredImg.src = item.img;
       featuredImg.alt = item.name;
+      applySmartImageFallback(featuredImg, item.sku, item.img);
       featuredSku.textContent = item.sku;
       featuredName.textContent = item.name;
       featuredWa.href = `https://wa.me/916380630421?text=${encodeURIComponent(`Hi JAVAZ JEWELS, interested in ${item.sku} (${item.name}) for ${currentLen}-inch.`)}`;
