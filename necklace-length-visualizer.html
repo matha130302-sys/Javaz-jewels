@@ -166,7 +166,6 @@
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="./index.html#catalog">Browse Catalog</a>
-          <a class="btn" id="waLink" href="https://wa.me/916380630421?text=Hi%20JAVAZ%20JEWELS%2C%20looking%20for%20a%2016-inch%20necklace." target="_blank" rel="noopener">Ask on WhatsApp</a>
         </div>
         <label class="compare-row">
           <input type="checkbox" id="toggleGuides" checked />
@@ -239,22 +238,7 @@
       { sku: "JAV-NK-002", name: "Gold Plated Snake Chain with Heart Pendant", lengths: [], img: "images/JAV-NK-002.webp" },
       { sku: "JAV-NK-003", name: "Gold Bow Charm Beaded Necklace", lengths: [], img: "images/JAV-NK-003.webp" },
       { sku: "JAV-NK-004", name: "Gold Starfish Pendant Necklace", lengths: [], img: "images/JAV-NK-004.webp" },
-      { sku: "JAV-NK-005", name: "Gold Floral Snake Chain Necklace", lengths: [], img: "images/JAV-NK-005.webp" },
-      { sku: "JAV-NK-006", name: "Gold Geometric Bar Drop Necklace", lengths: [], img: "images/JAV-NK-006.webp" },
-      { sku: "JAV-NK-007", name: "Gold Open Heart Pendant Necklace", lengths: [], img: "images/JAV-NK-007.webp" },
-      { sku: "JAV-NK-008", name: "Gold Butterfly Multi Charm Necklace", lengths: [], img: "images/JAV-NK-008.webp" },
-      { sku: "JAV-NK-009", name: "Gold Floral Leaf Beaded Necklace (White Stone)", lengths: [], img: "images/JAV-NK-009.webp" },
-      { sku: "JAV-NK-010", name: "Gold Floral Leaf Beaded Necklace (Red Stone)", lengths: [], img: "images/JAV-NK-010.webp" },
-      { sku: "JAV-NK-011", name: "Gold Single Floral Bud Pendant Snake Chain Necklace", lengths: [], img: "images/JAV-NK-011.webp" },
-      { sku: "JAV-NK-012", name: "Gold Pink Stone Floral Necklace", lengths: [], img: "images/JAV-NK-012.webp" },
-      { sku: "JAV-NK-013", name: "Gold Infinity Pendant Necklace", lengths: [], img: "images/JAV-NK-013.webp" },
-      { sku: "JAV-NK-014", name: "Gold Crystal Heart Necklace", lengths: [], img: "images/JAV-NK-014.webp" },
-      { sku: "JAV-NK-015", name: "Gold Crystal Heart Necklace", lengths: [], img: "images/JAV-NK-015.webp" },
-      { sku: "JAV-NK-016", name: "Crescent Moon and Star Pendant Necklace", lengths: [], img: "images/JAV-NK-016.webp" },
-      { sku: "JAV-NK-017", name: "Gold White Stone Floral Necklace", lengths: [], img: "images/JAV-NK-017.webp" },
-      { sku: "JAV-NK-018", name: "Gold Four-Leaf Clover Pendant Chain", lengths: [], img: "images/JAV-NK-018.webp" },
-      { sku: "JAV-NK-019", name: "Gold Green Drop Satellite Chain", lengths: [], img: "images/JAV-NK-019.webp" },
-      { sku: "JAV-NK-020", name: "Plain Chain", lengths: [], img: "images/JAV-NK-020.webp" }
+      { sku: "JAV-NK-005", name: "Gold Floral Snake Chain Necklace", lengths: [], img: "images/JAV-NK-005.webp" }
     ];
 
     const LENGTH_DATA = {
@@ -274,7 +258,6 @@
     const descEl = document.getElementById('descText');
     const neckEl = document.getElementById('neckText');
     const noteEl = document.getElementById('noteText');
-    const waEl = document.getElementById('waLink');
     const guidesEl = document.getElementById('guides');
     const toggleGuides = document.getElementById('toggleGuides');
     const matchHeading = document.getElementById('matchHeading');
@@ -345,7 +328,6 @@
 
       matchHeading.textContent = `Fits ${currentLen}" Length`;
       matchBadge.textContent = mode === 'exact' ? `Size ${currentLen}" Match` : 'Rotating Catalog';
-      waEl.href = `https://wa.me/916380630421?text=${encodeURIComponent(`Hi JAVAZ JEWELS, looking for a ${currentLen}-inch necklace.`)}`;
       renderFeatured();
     }
 
