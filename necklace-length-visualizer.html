@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Necklace Length Visualizer | JAVAZ JEWELS</title>
+  <meta name="description" content="Compare 16, 18, 20, and 22-inch anti-tarnish chain lengths and browse matching JAVAZ JEWELS necklaces." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --border: #111111;
+      --muted: #555555;
+      --text: #111111;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 48px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .len-btn {
+      padding: 12px 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .len-btn.active {
+      background: var(--text);
+      color: #fff;
+    }
+    .panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      border: 1.5px solid var(--border);
+      padding: 16px;
+      background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .panel { grid-template-columns: 1fr; }
+    }
+    .stage {
+      background: #fff;
+      border: 1px solid #d4d4d4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    svg { width: 100%; max-width: 300px; height: auto; display: block; }
+    .info h2 { margin: 0 0 8px; font-size: 18px; }
+    .info p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .meta {
+      border-top: 1px solid #dddddd;
+      padding-top: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .meta div { margin-bottom: 6px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      text-decoration: none;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      display: inline-block;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+    }
+    .compare-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .showcase {
+      margin-top: 20px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 16px;
+    }
+    .showcase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .showcase-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+    }
+    .featured-card {
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      border: 1px solid #d4d4d4;
+      background: var(--surface);
+      padding: 12px;
+    }
+    @media (max-width: 580px) {
+      .featured-card { grid-template-columns: 76px 1fr; }
+      .featured-cta { grid-column: 1 / -1; }
+    }
+    .featured-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #fff;
+      border: 1px solid #dcdcdc;
+      display: block;
+    }
+    .sku-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .prod-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .prod-price {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .strip-label {
+      margin: 14px 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .necklace-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .mini-card {
+      border: 1px solid #d4d4d4;
+      background: #fff;
+      padding: 8px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mini-card.active {
+      border: 2px solid var(--border);
+      background: var(--surface);
+    }
+    .mini-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #f3f3f3;
+      border: 1px solid #e5e5e5;
+    }
+    .mini-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .mini-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Necklace Length Visualizer</h1>
+    <p class="sub">JAVAZ JEWELS — Select a length to see the fit and automatically match necklaces from your catalog.</p>
+
+    <div class="controls" role="tablist" aria-label="Chain lengths">
+      <button class="len-btn active" data-len="16">16" (40.6 cm)</button>
+      <button class="len-btn" data-len="18">18" (45.7 cm)</button>
+      <button class="len-btn" data-len="20">20" (50.8 cm)</button>
+      <button class="len-btn" data-len="22">22" (55.9 cm)</button>
+    </div>
+
+    <div class="panel">
+      <div class="stage">
+        <svg viewBox="0 0 280 340" aria-label="Necklace length diagram">
+          <path d="M110 25 Q140 15 170 25 L166 115 Q195 130 245 155 L245 320 L35 320 L35 155 Q85 130 114 115 Z"
+                fill="#efefef" stroke="#111" stroke-width="2" />
+          <path d="M82 146 Q115 156 135 150 M198 146 Q165 156 145 150"
+                fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="4 4" />
+          <g id="guides" opacity="0.22" stroke="#111" stroke-width="1.2" stroke-dasharray="3 3" fill="none">
+            <path d="M96 122 Q140 185 184 122" />
+            <path d="M92 122 Q140 218 188 122" />
+            <path d="M88 122 Q140 252 192 122" />
+            <path d="M84 122 Q140 286 196 122" />
+          </g>
+          <path id="activeChain" d="M96 122 Q140 185 184 122"
+                fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" />
+          <circle id="pendantDot" cx="140" cy="154" r="4.5" fill="#111" />
+        </svg>
+      </div>
+
+      <div class="info">
+        <h2 id="titleText">16" Collar / Base Drop</h2>
+        <p id="descText">Sits close around the base of the neck and upper collarbone for a neat, everyday look.</p>
+        <div class="meta">
+          <div><strong>Best necklines:</strong> <span id="neckText">Crew neck, boat neck, scoop, V-neck</span></div>
+          <div><strong>Style note:</strong> <span id="noteText">Pairs well with slim chains and compact pendants.</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="./index.html">Browse Store</a>
+          <a class="btn" id="waLink" href="https://wa.me/?text=Hi%20JAVAZ%20JEWELS%2C%20looking%20for%20a%2016-inch%20necklace." target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
+        <label class="compare-row">
+          <input type="checkbox" id="toggleGuides" checked />
+          Show all length guide lines
+        </label>
+      </div>
+    </div>
+
+    <section class="showcase" aria-label="Matched necklaces">
+      <div class="showcase-head">
+        <h3 id="matchHeading">Matched Necklaces for 16"</h3>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="badge" id="matchBadge">Rotating Catalog Match</span>
+          <button class="btn" type="button" id="nextModelBtn">Next Model</button>
+        </div>
+      </div>
+
+      <div class="featured-card">
+        <img id="featuredImg" class="featured-thumb" src="./JAV-NK-001.jpg" alt="Featured Necklace" onerror="this.src='./logo.png';" />
+        <div>
+          <div class="sku-line" id="featuredSku">JAV-NK-001</div>
+          <div class="prod-title" id="featuredName">Bow &amp; Heart Pendant Necklace</div>
+          <div class="prod-price" id="featuredPrice">Rs. 229</div>
+        </div>
+        <div class="featured-cta">
+          <a class="btn btn-primary" id="featuredWa" href="https://wa.me/?text=Hi%20JAVAZ%20JEWELS%2C%20interested%20in%20JAV-NK-001%20(16%20inch)." target="_blank" rel="noopener">Select Model</a>
+        </div>
+      </div>
+
+      <div class="strip-label">All Necklaces Below (Tap any model to preview)</div>
+      <div class="necklace-strip" id="necklaceStrip"></div>
+    </section>
+  </div>
+
+  <script>
+    // Add or update your necklaces here.
+    // lengths: [] (empty) means size is not specified, so it rotates across all lengths.
+    const NECKLACE_CATALOG = [
+      { sku: 'JAV-NK-001', name: 'Bow & Heart Pendant Necklace', price: 'Rs. 229', lengths: [16, 18], img: './JAV-NK-001.jpg' },
+      { sku: 'JAV-NK-002', name: 'Floral Stone Pendant Chain', price: 'Rs. 299', lengths: [18, 20], img: './JAV-NK-002.jpg' },
+      { sku: 'JAV-NK-003', name: 'Everyday Link Chain', price: 'Rs. 249', lengths: [], img: './JAV-NK-003.jpg' },
+      { sku: 'JAV-NK-004', name: 'Minimal Collar Chain', price: 'Rs. 279', lengths: [], img: './JAV-NK-004.jpg' },
+      { sku: 'JAV-NK-005', name: 'Extended Layer Chain', price: 'Rs. 329', lengths: [20, 22], img: './JAV-NK-005.jpg' }
+    ];
+
+    const LENGTH_DATA = {
+      16: {
+        title: '16" Collar / Base Drop',
+        desc: 'Sits close around the base of the neck and upper collarbone for a neat, everyday look.',
+        neck: 'Crew neck, boat neck, scoop, V-neck',
+        note: 'Pairs well with slim chains and compact pendants.',
+        path: 'M96 122 Q140 185 184 122',
+        dotY: 154
+      },
+      18: {
+        title: '18" Princess / Standard Drop',
+        desc: 'The most versatile length—lands right on or just below the collarbone.',
+        neck: 'Crew, V-neck, sweetheart, button-down',
+        note: 'Ideal default choice for everyday wear and pendant necklaces.',
+        path: 'M92 122 Q140 218 188 122',
+        dotY: 170
+      },
+      20: {
+        title: '20" Matinee Drop',
+        desc: 'Falls a few inches below the collarbone, giving extra breathing room for layering.',
+        neck: 'Deep V-neck, high neck, kurtas, tunics',
+        note: 'Works well layered over a 16" or 18" chain.',
+        path: 'M88 122 Q140 252 192 122',
+        dotY: 187
+      },
+      22: {
+        title: '22" Extended Drop',
+        desc: 'Longer drape toward mid-chest; balanced for statement layering or looser tops.',
+        neck: 'Turtleneck, high collar, layered sets',
+        note: 'Great outer layer for multi-chain styling.',
+        path: 'M84 122 Q140 286 196 122',
+        dotY: 204
+      }
+    };
+
+    const clickCounters = { 16: 0, 18: 0, 20: 0, 22: 0 };
+    let currentLen = 16;
+    let currentPool = [];
+    let currentIndex = 0;
+
+    const buttons = document.querySelectorAll('.len-btn');
+    const pathEl = document.getElementById('activeChain');
+    const dotEl = document.getElementById('pendantDot');
+    const titleEl = document.getElementById('titleText');
+    const descEl = document.getElementById('descText');
+    const neckEl = document.getElementById('neckText');
+    const noteEl = document.getElementById('noteText');
+    const waEl = document.getElementById('waLink');
+    const guidesEl = document.getElementById('guides');
+    const toggleGuides = document.getElementById('toggleGuides');
+    const matchHeading = document.getElementById('matchHeading');
+    const matchBadge = document.getElementById('matchBadge');
+    const featuredImg = document.getElementById('featuredImg');
+    const featuredSku = document.getElementById('featuredSku');
+    const featuredName = document.getElementById('featuredName');
+    const featuredPrice = document.getElementById('featuredPrice');
+    const featuredWa = document.getElementById('featuredWa');
+    const stripEl = document.getElementById('necklaceStrip');
+    const nextModelBtn = document.getElementById('nextModelBtn');
+
+    function getPoolForLength(len) {
+      const exactMatches = NECKLACE_CATALOG.filter(
+        item => Array.isArray(item.lengths) && item.lengths.includes(Number(len))
+      );
+      if (exactMatches.length > 0) {
+        return { list: exactMatches, mode: 'exact' };
+      }
+      return { list: NECKLACE_CATALOG.slice(), mode: 'fallback' };
+    }
+
+    function renderStrip() {
+      stripEl.innerHTML = '';
+      NECKLACE_CATALOG.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        const isActive = currentPool[currentIndex] && currentPool[currentIndex].sku === item.sku;
+        card.className = 'mini-card' + (isActive ? ' active' : '');
+        const sizeLabel = item.lengths.length ? item.lengths.map(s => s + '"').join(' / ') : 'All sizes';
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" onerror="this.src='./logo.png';" />
+          <div class="mini-name">${item.name}</div>
+          <div class="mini-meta">${item.price} · ${sizeLabel}</div>
+        `;
+        card.addEventListener('click', () => {
+          const poolIdx = currentPool.findIndex(p => p.sku === item.sku);
+          if (poolIdx >= 0) {
+            currentIndex = poolIdx;
+          } else {
+            currentPool = [item, ...currentPool];
+            currentIndex = 0;
+          }
+          renderFeatured();
+        });
+        stripEl.appendChild(card);
+      });
+    }
+
+    function renderFeatured() {
+      const item = currentPool[currentIndex] || NECKLACE_CATALOG[0];
+      if (!item) return;
+      featuredImg.src = item.img;
+      featuredImg.alt = item.name;
+      featuredSku.textContent = item.sku;
+      featuredName.textContent = item.name;
+      featuredPrice.textContent = item.price;
+      const msg = encodeURIComponent(`Hi JAVAZ JEWELS, interested in ${item.sku} (${item.name}) for ${currentLen}-inch.`);
+      featuredWa.href = `https://wa.me/?text=${msg}`;
+      renderStrip();
+    }
+
+    function applyLength(len, advanceCounter = true) {
+      currentLen = Number(len);
+      const item = LENGTH_DATA[currentLen];
+      buttons.forEach(b => b.classList.toggle('active', Number(b.dataset.len) === currentLen));
+      pathEl.setAttribute('d', item.path);
+      dotEl.setAttribute('cy', item.dotY);
+      titleEl.textContent = item.title;
+      descEl.textContent = item.desc;
+      neckEl.textContent = item.neck;
+      noteEl.textContent = item.note;
+
+      const { list, mode } = getPoolForLength(currentLen);
+      currentPool = list;
+
+      if (advanceCounter) {
+        currentIndex = clickCounters[currentLen] % currentPool.length;
+        clickCounters[currentLen] += 1;
+      } else {
+        currentIndex = currentIndex % currentPool.length;
+      }
+
+      matchHeading.textContent = `Matched Necklaces for ${currentLen}"`;
+      matchBadge.textContent = mode === 'exact'
+        ? `Size ${currentLen}" Match`
+        : 'No Size Listed — Rotating Catalog';
+
+      const activeProd = currentPool[currentIndex];
+      const msg = encodeURIComponent(
+        `Hi JAVAZ JEWELS, looking for a ${currentLen}-inch necklace (${activeProd ? activeProd.sku : 'Catalog'}).`
+      );
+      waEl.href = `https://wa.me/?text=${msg}`;
+
+      renderFeatured();
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => applyLength(btn.dataset.len, true));
+    });
+
+    nextModelBtn.addEventListener('click', () => {
+      if (!currentPool.length) return;
+      currentIndex = (currentIndex + 1) % currentPool.length;
+      renderFeatured();
+    });
+
+    toggleGuides.addEventListener('change', () => {
+      guidesEl.style.display = toggleGuides.checked ? 'block' : 'none';
+    });
+
+    applyLength(16, true);
+  </script>
+</body>
+</html>
