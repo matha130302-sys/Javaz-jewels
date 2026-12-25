@@ -524,9 +524,9 @@
     <a href="#catalog" class="hero-banner-link" aria-label="View Collection">
       <img
         class="hero-banner-img"
-        src="banner.png"
+        src="banner.webp"
         alt="JAVAZ JEWELS — Anti-Tarnish Jewelry Collection"
-        onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';"
+        onerror="bannerFail(this)"
       />
     </a>
     <div class="hero-fallback" id="heroFallback">
@@ -853,6 +853,15 @@
     try { cart = JSON.parse(localStorage.getItem("javazCart")) || {}; } catch (e) {}
     products.forEach(p => { p.status = p.qty === 0 ? "Out of Stock" : p.qty === 1 ? "Low Stock" : "In Stock"; });
     const bySku = sku => products.find(p => p.sku === sku);
+
+    function bannerFail(el) {
+      const list = ["banner.png", "banner.jpg", "banner.jpeg"];
+      const i = Number(el.dataset.tried || 0);
+      if (i < list.length) { el.dataset.tried = i + 1; el.src = list[i]; return; }
+      el.style.display = "none";
+      const fb = document.getElementById("heroFallback");
+      if (fb) fb.style.display = "block";
+    }
 
     function imgFail(el) {
       const sku = el.dataset.sku;
